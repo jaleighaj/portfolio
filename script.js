@@ -1,53 +1,53 @@
-/* Portfolio interactions: nav, story-map filters, chapter details, and light motion. */
+/* Story walkthrough: chapter rail, path explorer, progress cue, and scroll reveals. */
 
 const CHAPTERS = {
   huntsville: {
     kicker: "Craft & Education",
     title: "Huntsville, TX",
     meta: "BA, Mass Communication / Media Studies · Sam Houston State University",
-    copy: "BA, Mass Communication / Media Studies at Sam Houston State University in Huntsville, TX.",
+    copy: "Undergraduate study in mass communication and media studies — an early foundation for the digital media and production work that followed.",
     threads: ["Craft & Education"],
   },
   charlotte: {
     kicker: "Craft & Education · Audience & Strategy",
     title: "Charlotte, NC",
     meta: "MA, Communication and Media Studies · Queens University of Charlotte",
-    copy: "MA, Communication and Media Studies at Queens University of Charlotte in Charlotte, NC.",
+    copy: "Graduate study in communication and media studies, deepening how stories move and how audiences meet them.",
     threads: ["Craft & Education", "Audience & Strategy"],
   },
   athens: {
     kicker: "Craft & Education · On Set & Producing",
     title: "Athens, GA",
     meta: "MFA, Film, Television, and Digital Media · The University of Georgia",
-    copy: "MFA, Film, Television, and Digital Media at The University of Georgia in Athens, GA.",
+    copy: "Graduate study in film, television, and digital media — the craft chapter closest to producing, directing, and the screen.",
     threads: ["Craft & Education", "On Set & Producing"],
   },
   "santa-monica": {
     kicker: "Studio & Network Dev · Audience & Strategy",
     title: "Santa Monica, CA",
     meta: "Creative Development Intern · Buffalo 8 · May 2022 – Dec 2022",
-    copy: "Script coverage for original content; evaluated story concepts, production feasibility, budgets, and market positioning for network/studio packages; participated in pitch meetings and writer sessions; built and maintained an internal studio/network/contact database (IMDb Pro) to streamline outreach and partnerships.",
+    copy: "Script coverage, packaging, pitch meetings, writer sessions, and an IMDb Pro industry database — development work that sharpened my eye for story and production.",
     threads: ["Studio & Network Dev", "Audience & Strategy"],
   },
   "los-angeles": {
     kicker: "Studio & Network Dev · Audience & Strategy · On Set & Producing",
     title: "Los Angeles, CA",
     meta: "Original Programming Intern · FX Networks · Jan 2024 – Jun 2024",
-    copy: "Supported creative development and programming for FX and Hulu; evaluated story concepts for brand alignment and cultural relevance; researched viewer trends and audience growth opportunities; selected to collaborate on top productions including Shōgun, American Horror Story, and The Bear. Los Angeles remains one of her current bases alongside Houston.",
+    copy: "Creative development and programming for FX and Hulu, including collaboration on Shōgun, American Horror Story, and The Bear. Los Angeles remains one of my bases alongside Houston.",
     threads: ["Studio & Network Dev", "Audience & Strategy", "On Set & Producing"],
   },
   houston: {
     kicker: "On Set & Producing · Audience & Strategy",
     title: "Houston, TX",
     meta: "Creative Producer — Independent · Houston, TX & Los Angeles, CA · Apr 2020 – Present",
-    copy: "Shapes story concepts, messaging, and visual direction; writes scripts and coordinates with post-production teams; spearheads multiplatform content and promotional strategies to drive discovery, views, engagement, and audience reach.",
+    copy: "Independent digital media and production: story concepts, visual direction, scripts, post-production coordination, and multiplatform release so the work can be found and watched.",
     threads: ["On Set & Producing", "Audience & Strategy"],
   },
 };
 
 (() => {
   const navToggle = document.querySelector(".nav-toggle");
-  const siteNav = document.querySelector(".site-nav");
+  const chapterRail = document.querySelector(".chapter-rail");
   const threadButtons = [...document.querySelectorAll(".thread-btn")];
   const storyMap = document.querySelector(".story-map");
   const nodes = [...document.querySelectorAll(".node")];
@@ -57,20 +57,23 @@ const CHAPTERS = {
   const panelMeta = document.getElementById("panel-meta");
   const panelCopy = document.getElementById("panel-copy");
   const panelThreads = document.getElementById("panel-threads");
+  const progressBar = document.getElementById("scroll-progress-bar");
+  const railLinks = [...document.querySelectorAll(".rail-inner a")];
+  const chapters = [...document.querySelectorAll("main section[id]")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const closeNav = () => {
-    siteNav?.classList.remove("is-open");
+  const closeRail = () => {
+    chapterRail?.classList.remove("is-open");
     navToggle?.setAttribute("aria-expanded", "false");
   };
 
   navToggle?.addEventListener("click", () => {
-    const open = siteNav.classList.toggle("is-open");
+    const open = chapterRail.classList.toggle("is-open");
     navToggle.setAttribute("aria-expanded", String(open));
   });
 
-  siteNav?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeNav);
+  railLinks.forEach((link) => {
+    link.addEventListener("click", closeRail);
   });
 
   const chapterMatches = (el, thread) => {
@@ -113,10 +116,7 @@ const CHAPTERS = {
     btn.addEventListener("click", () => setThread(btn.dataset.thread));
   });
 
-  const openFromControl = (el) => {
-    const id = el.dataset.chapter;
-    selectChapter(id);
-  };
+  const openFromControl = (el) => selectChapter(el.dataset.chapter);
 
   nodes.forEach((node) => {
     node.addEventListener("click", () => openFromControl(node));
@@ -135,30 +135,35 @@ const CHAPTERS = {
   selectChapter("houston");
   setThread("all");
 
-  const sections = [...document.querySelectorAll("main section[id]")];
-  const navLinks = [...document.querySelectorAll(".site-nav a")];
+  const updateChrome = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+    if (progressBar) progressBar.style.width = `${progress}%`;
 
-  const updateActiveNav = () => {
     const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 16;
-    let current = sections[0]?.id;
+    let current = "story";
     if (nearBottom) {
-      current = "contact";
+      current = "connect";
     } else {
-      const fromTop = window.scrollY + 120;
-      sections.forEach((section) => {
-        if (section.offsetTop <= fromTop) current = section.id;
+      const marker = 128;
+      chapters.forEach((section) => {
+        if (section.getBoundingClientRect().top <= marker) {
+          current = section.id === "opening" ? "story" : section.id;
+        }
       });
     }
-    navLinks.forEach((link) => {
+
+    railLinks.forEach((link) => {
       link.classList.toggle("is-active", link.getAttribute("href") === `#${current}`);
     });
   };
 
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  updateActiveNav();
+  window.addEventListener("scroll", updateChrome, { passive: true });
+  window.addEventListener("resize", updateChrome);
+  updateChrome();
 
   if (!reduceMotion) {
-    const revealTargets = document.querySelectorAll(".section-head, .about-grid, .work-card, .credit-card, .experience-card, .education-card, .craft-grid, .chapter-card");
+    const revealTargets = document.querySelectorAll(".story-moment, .room-beat, .credit-beat, .places-strip, .chapter-card, .degree-path li, .toolkit > div, .path-layout");
     revealTargets.forEach((el) => el.classList.add("reveal"));
     const observer = new IntersectionObserver(
       (entries) => {
@@ -169,7 +174,7 @@ const CHAPTERS = {
           }
         });
       },
-      { threshold: 0.16 }
+      { threshold: 0.14 }
     );
     revealTargets.forEach((el) => observer.observe(el));
   }
