@@ -60,7 +60,23 @@ const CHAPTERS = {
   const progressBar = document.getElementById("scroll-progress-bar");
   const railLinks = [...document.querySelectorAll(".rail-inner a")];
   const chapters = [...document.querySelectorAll("main section[id]")];
+  const themeSections = [...document.querySelectorAll("[data-theme-section]")];
+  const themeColor = document.querySelector('meta[name="theme-color"]');
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const THEME_COLORS = {
+    opening: "#f6e6e1",
+    story: "#d9b0b4",
+    visuals: "#2a1d27",
+    rooms: "#ddd0dc",
+    craft: "#f3eee8",
+    connect: "#3d2a36",
+  };
+
+  const setTheme = (theme) => {
+    if (!theme || document.body.dataset.theme === theme) return;
+    document.body.dataset.theme = theme;
+    if (themeColor && THEME_COLORS[theme]) themeColor.setAttribute("content", THEME_COLORS[theme]);
+  };
 
   const closeRail = () => {
     chapterRail?.classList.remove("is-open");
@@ -145,7 +161,7 @@ const CHAPTERS = {
     if (nearBottom) {
       current = "connect";
     } else {
-      const marker = 128;
+      const marker = 168;
       chapters.forEach((section) => {
         if (section.getBoundingClientRect().top <= marker) {
           current = section.id === "opening" ? "story" : section.id;
@@ -162,8 +178,29 @@ const CHAPTERS = {
   window.addEventListener("resize", updateChrome);
   updateChrome();
 
+  const syncThemeFromViewport = () => {
+    const marker = window.innerHeight * 0.38;
+    let chosen = themeSections[0];
+    themeSections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= marker && rect.bottom > marker) chosen = section;
+    });
+    if (chosen) setTheme(chosen.dataset.themeSection);
+  };
+
+  const themeObserver = new IntersectionObserver(
+    () => {
+      syncThemeFromViewport();
+    },
+    { threshold: [0, 0.01, 0.1, 0.25, 0.5, 0.75, 1] }
+  );
+  themeSections.forEach((section) => themeObserver.observe(section));
+  window.addEventListener("scroll", syncThemeFromViewport, { passive: true });
+  window.addEventListener("resize", syncThemeFromViewport);
+  syncThemeFromViewport();
+
   if (!reduceMotion) {
-    const revealTargets = document.querySelectorAll(".story-moment, .room-beat, .credit-beat, .places-strip, .chapter-card, .degree-path li, .toolkit > div, .path-layout");
+    const revealTargets = document.querySelectorAll(".story-moment, .bts-photo, .room-beat, .credit-beat, .places-strip, .chapter-card, .degree-path li, .toolkit > div, .path-layout, .org-list");
     revealTargets.forEach((el) => el.classList.add("reveal"));
     const observer = new IntersectionObserver(
       (entries) => {

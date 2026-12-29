@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jaleigha B. Jones · Digital Media &amp; Production</title>
-  <meta name="description" content="Walk through Jaleigha B. Jones’s digital media and production journey across Houston and Los Angeles — video production, multiplatform storytelling, and audience growth.">
-  <meta name="theme-color" content="#f3e4df">
-  <meta property="og:title" content="Jaleigha B. Jones · Digital Media &amp; Production">
-  <meta property="og:description" content="A storytelling portfolio of digital media and production: on-set producing, directing and editing, social video, and audience growth.">
+  <title>Jaleigha B. Jones · Producer</title>
+  <meta name="description" content="Walk through Jaleigha B. Jones’s producing journey across Houston and Los Angeles — digital media, production management, on-set producing, and audience growth.">
+  <meta name="theme-color" content="#f6e6e1">
+  <meta property="og:title" content="Jaleigha B. Jones · Producer">
+  <meta property="og:description" content="A storytelling portfolio led by producing: digital media, production management, on-set work, and audience growth.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-theme="opening">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
@@ -42,13 +42,13 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="opening" aria-labelledby="hero-name">
+    <section class="hero" id="opening" data-theme-section="opening" aria-labelledby="hero-name">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow">Digital Media &amp; Production · Houston, TX &amp; Los Angeles, CA</p>
+        <p class="eyebrow">Producer · Digital Media &amp; Production · Houston, TX &amp; Los Angeles, CA</p>
         <h1 id="hero-name">Jaleigha B. Jones</h1>
-        <p class="hero-role">Creative Producer · Content Strategy · Audience Growth</p>
-        <p class="hero-lead">Welcome in. I’m a creative producer working in digital media and production — video, multiplatform storytelling, on-set producing, directing and editing, and the audience growth that helps a story travel.</p>
+        <p class="hero-role">Producer · Content Strategy · Audience Growth</p>
+        <p class="hero-lead">Welcome in. I’m a producer first. I build digital media and production from the ground up — production management, on-set producing, video and multiplatform storytelling, and the audience growth that helps a story travel.</p>
         <p class="hero-note">This is not a straight-line resume. It’s a walk through how the work actually happened.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#story">Walk through my story ↓</a>
@@ -58,14 +58,14 @@
     </section>
 
     <div class="story-flow">
-      <section class="chapter" id="story" aria-labelledby="story-title">
+      <section class="chapter" id="story" data-theme-section="story" aria-labelledby="story-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>01</span></div>
           <div class="chapter-body">
             <p class="eyebrow">Chapter 01 · The Nonlinear Path</p>
             <h2 id="story-title">How the worlds connect</h2>
-            <p class="story-copy">My journey isn’t a straight line. I moved through Huntsville, Charlotte, Athens, Santa Monica, Los Angeles, and Houston, weaving communication studies, film school, studio development, network programming, and independent producing into one creative voice in digital media and production.</p>
-            <p class="story-copy">Since April 2020, independent producing has run alongside every other chapter. I shape story concepts, messaging, and visual direction; write scripts and coordinate with post-production teams; and build multiplatform content so the work can be found, watched, and shared.</p>
+            <p class="story-copy">My journey isn’t a straight line. I moved through Huntsville, Charlotte, Athens, Santa Monica, Los Angeles, and Houston, weaving communication studies, film school, studio development, network programming, and independent producing into one producing voice in digital media and production.</p>
+            <p class="story-copy">Since April 2020, independent producing has run alongside every other chapter. I shape story concepts, messaging, and visual direction; write scripts and coordinate with post-production teams; manage the moving pieces of a production; and build multiplatform content so the work can be found, watched, and shared.</p>
             <p class="story-copy">Use the threads below to see how those places feed each other. Filter by the part of the practice you want to follow, then open a chapter.</p>
 
             <div class="thread-filters" role="toolbar" aria-label="Filter the path by thread">
@@ -184,15 +184,27 @@
         </div>
       </section>
 
-      <section class="chapter" id="visuals" aria-labelledby="visuals-title">
+      <section class="chapter" id="visuals" data-theme-section="visuals" aria-labelledby="visuals-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>02</span></div>
           <div class="chapter-body">
             <p class="eyebrow">Chapter 02 · Bringing Stories to Screen</p>
             <h2 id="visuals-title">The work, as it was meant to be watched</h2>
-            <p class="story-copy">These are the pictures. Each piece is a production moment — a reel, a music visual, a series — made for the screen and for the platforms where people actually find the work.</p>
+            <p class="story-copy">These are the pictures, and the set around them. Each piece is a producing moment — a reel, a music visual, a series — made for the screen and for the platforms where people actually find the work.</p>
 
-            <!-- Add future visuals by duplicating a .story-moment article and dropping in a new embed. -->
+            <!-- Behind-the-scenes stills. Duplicate a .bts-photo figure to add more production photos later. Do not invent project titles for uncaptioned stills. -->
+            <div class="bts-grid">
+              <figure class="bts-photo">
+                <img src="assets/images/bts-dinner-table.jpg" alt="Jaleigha B. Jones on set, showing a camera monitor to a cast member at a candlelit dinner-table set while two actresses look on." loading="lazy" width="1600" height="1200">
+                <figcaption>On set</figcaption>
+              </figure>
+              <figure class="bts-photo">
+                <img src="assets/images/bts-foyer-dolly.jpg" alt="Wide shot of a film set in a Victorian foyer, with a camera operator on a dolly track and Jaleigha B. Jones directing cast near the doorway." loading="lazy" width="1600" height="1200">
+                <figcaption>On set</figcaption>
+              </figure>
+            </div>
+
+            <!-- Add future produced-work stills by duplicating a .bts-photo figure or a .story-moment article. -->
             <article class="story-moment">
               <div class="moment-copy">
                 <p class="work-kicker">Producer / Visual Reel</p>
@@ -232,10 +244,10 @@
 
             <article class="story-moment">
               <div class="moment-copy">
-                <p class="work-kicker">Original series</p>
+                <p class="work-kicker">Original series · Producer, 2020–2021</p>
                 <h3>“Sunday Dinner”</h3>
                 <p class="work-meta">with Gray Area Productions · 4 episodes + teaser episode · averaged 10K views on YouTube</p>
-                <p>An original series made with Gray Area Productions. The player opens on a published episode; the series itself is four episodes plus a teaser.</p>
+                <p>A quirky couple settles into their new house but will never enjoy a Sunday alone. I produced the series with Gray Area Productions. The player opens on a published episode; the series itself is four episodes plus a teaser.</p>
                 <a class="text-link" href="https://youtu.be/oMG9Utpo1Yc" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
               </div>
               <div class="embed">
@@ -252,7 +264,7 @@
         </div>
       </section>
 
-      <section class="chapter" id="rooms" aria-labelledby="rooms-title">
+      <section class="chapter" id="rooms" data-theme-section="rooms" aria-labelledby="rooms-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>03</span></div>
           <div class="chapter-body">
@@ -277,15 +289,30 @@
         </div>
       </section>
 
-      <section class="chapter" id="credits" aria-labelledby="credits-title">
+      <section class="chapter" id="credits" data-theme-section="rooms" aria-labelledby="credits-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>·</span></div>
           <div class="chapter-body">
             <p class="eyebrow">Screen credits</p>
-            <h2 id="credits-title">On screen, and still in motion</h2>
-            <p class="story-copy">A few credits sit beside the embedded work. They belong to the same production story: interviews, series, and platforms where the pictures live.</p>
+            <h2 id="credits-title">Produced, and still in motion</h2>
+            <p class="story-copy">These credits sit beside the embedded work. They belong to the same producing story: series, interviews, and the platforms where the pictures live.</p>
 
             <div class="credit-stack">
+              <article class="credit-beat">
+                <p class="work-kicker">Producer · 2020–2021</p>
+                <h3>“Sunday Dinner”</h3>
+                <p>A quirky couple settles into their new house but will never enjoy a Sunday alone.</p>
+              </article>
+              <article class="credit-beat">
+                <p class="work-kicker">Producer · 2023</p>
+                <h3>“Between You and Me”</h3>
+                <p>Producer.</p>
+              </article>
+              <article class="credit-beat">
+                <p class="work-kicker">Producer · 2022–2023</p>
+                <h3>“Last Straw”</h3>
+                <p>An epic tale of love and loss in a world of straw.</p>
+              </article>
               <article class="credit-beat">
                 <p class="work-kicker">HBO Max</p>
                 <h3>“Kobe: The Making of a Legend”</h3>
@@ -306,7 +333,7 @@
         </div>
       </section>
 
-      <section class="chapter" id="craft" aria-labelledby="craft-title">
+      <section class="chapter" id="craft" data-theme-section="craft" aria-labelledby="craft-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>04</span></div>
           <div class="chapter-body">
@@ -334,6 +361,10 @@
 
             <div class="toolkit">
               <div>
+                <h3>Producing first</h3>
+                <p>Production Management leads the practice, alongside story development, content planning, on-set producing, and the coordination that gets a shoot made.</p>
+              </div>
+              <div>
                 <h3>On set and in the edit</h3>
                 <p>Adobe Creative Cloud (Premiere Pro, Lightroom, InDesign, Photoshop), Final Cut Pro, CapCut, DSLR cameras and lenses, and lighting setup with production equipment.</p>
               </div>
@@ -343,20 +374,30 @@
               </div>
               <div>
                 <h3>The practice itself</h3>
-                <p>Integrated social and video production, long-form and short-form video, story development, scripting, content planning, editing, directing, visual storytelling, social and digital video, audience growth, and performance analysis.</p>
+                <p>Production Management, integrated social and video production, long-form and short-form video, scripting, editing, directing, visual storytelling, social and digital video, audience growth, and performance analysis.</p>
               </div>
+            </div>
+
+            <p class="aside-credit">Also directed: “The Blouse” (2022), accepted into film festivals.</p>
+
+            <div class="org-list">
+              <p class="work-kicker">Organizations</p>
+              <ul>
+                <li>Women in Film &amp; TV Atlanta — Member (2022–2023)</li>
+                <li>WICT — Mentee (2022–2023)</li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="chapter closing" id="connect" aria-labelledby="connect-title">
+      <section class="chapter closing" id="connect" data-theme-section="connect" aria-labelledby="connect-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>·</span></div>
           <div class="chapter-body">
             <p class="eyebrow">Closing scene</p>
             <h2 id="connect-title">Let’s tell the next story</h2>
-            <p class="story-copy">If you have a digital media or production story that needs a producer’s eye — from the first idea through the shoot, the edit, and the platforms — I’d love to hear it. I’m based in Houston and Los Angeles.</p>
+            <p class="story-copy">If you have a story that needs a producer — from the first idea through production management, the shoot, the edit, and the platforms — I’d love to hear it. I’m based in Houston and Los Angeles.</p>
             <a class="contact-email" href="mailto:jaleigha.bjones@gmail.com">jaleigha.bjones@gmail.com</a>
             <div class="contact-links">
               <a href="https://www.linkedin.com/in/jaleigha-b-jjones/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -372,7 +413,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>Jaleigha B. Jones</p>
-      <p>Digital Media &amp; Production · Houston &amp; Los Angeles</p>
+      <p>Producer · Digital Media &amp; Production · Houston &amp; Los Angeles</p>
     </div>
   </footer>
 
