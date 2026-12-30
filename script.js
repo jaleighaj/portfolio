@@ -299,19 +299,54 @@ const CHAPTERS = {
   });
 
   if (!reduceMotion) {
-    const revealTargets = document.querySelectorAll(".film-scene .scene-wrap, .film-scene .chapter-body, .story-moment, .bts-photo, .treatment-page, .credit-beat, .places-strip, .chapter-card, .toolkit > div, .path-layout, .org-list, .skills-in-action, .bring-pillar, .scene-visual");
-    revealTargets.forEach((el) => el.classList.add("reveal"));
-    const observer = new IntersectionObserver(
+    document.documentElement.classList.add("motion");
+
+    const heroName = document.getElementById("hero-name");
+    if (heroName && !heroName.querySelector(".name-mask")) {
+      const words = heroName.textContent.trim().split(/\s+/);
+      heroName.textContent = "";
+      words.forEach((word, index) => {
+        const mask = document.createElement("span");
+        mask.className = "name-mask";
+        const inner = document.createElement("span");
+        inner.className = "name-word";
+        inner.textContent = word;
+        mask.appendChild(inner);
+        heroName.appendChild(mask);
+        if (index < words.length - 1) heroName.appendChild(document.createTextNode(" "));
+      });
+    }
+
+    const wrapHeading = (heading) => {
+      if (!heading || heading.querySelector(".reveal-mask")) return;
+      const mask = document.createElement("span");
+      mask.className = "reveal-mask";
+      const inner = document.createElement("span");
+      inner.className = "reveal-mask-inner";
+      while (heading.firstChild) inner.appendChild(heading.firstChild);
+      mask.appendChild(inner);
+      heading.appendChild(mask);
+    };
+
+    document.querySelectorAll(".film-scene h2, .act-card h2, .chapter h2").forEach(wrapHeading);
+
+    requestAnimationFrame(() => {
+      window.setTimeout(() => document.documentElement.classList.add("is-opened"), 180);
+    });
+
+    const motionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          motionObserver.unobserve(entry.target);
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
     );
-    revealTargets.forEach((el) => observer.observe(el));
+
+    document.querySelectorAll(".film-scene, .act-card, .scene-visual, .player, .bts-photo, .treatment-page").forEach((el) => {
+      motionObserver.observe(el);
+    });
   }
 })();

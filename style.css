@@ -1472,7 +1472,7 @@ p {
   position: fixed;
   inset: 0;
   z-index: 40;
-  opacity: 0.09;
+  opacity: 0.055;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
@@ -1535,20 +1535,149 @@ p {
   text-transform: uppercase;
 }
 
-.hero h1,
-.hero-leadin,
-.hero-role,
-.hero-kicker,
-.hero-lead,
-.hero-note {
-  animation: rise 900ms var(--ease) both;
+html.motion .hero-kicker,
+html.motion .hero-leadin,
+html.motion .hero-role,
+html.motion .hero-lead,
+html.motion .hero-note,
+html.motion .hero-actions {
+  opacity: 0;
 }
 
-.hero-leadin { animation-delay: 80ms; }
-.hero h1 { animation-delay: 160ms; }
-.hero-role { animation-delay: 260ms; }
-.hero-lead { animation-delay: 340ms; }
-.hero-note { animation-delay: 420ms; }
+html.motion.is-opened .hero-kicker { animation: rise 700ms var(--ease) 80ms both; }
+html.motion.is-opened .hero-leadin { animation: rise 700ms var(--ease) 280ms both; }
+html.motion.is-opened .hero-role { animation: rise 700ms var(--ease) 980ms both; }
+html.motion.is-opened .hero-lead { animation: rise 700ms var(--ease) 1120ms both; }
+html.motion.is-opened .hero-note { animation: rise 700ms var(--ease) 1240ms both; }
+html.motion.is-opened .hero-actions { animation: rise 700ms var(--ease) 1380ms both; }
+
+.name-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+
+.name-word {
+  display: inline-block;
+}
+
+html.motion .name-word {
+  transform: translateY(110%);
+}
+
+html.motion.is-opened .name-word {
+  transform: none;
+  transition: transform 780ms var(--ease);
+}
+
+html.motion.is-opened .name-mask:nth-child(1) .name-word { transition-delay: 520ms; }
+html.motion.is-opened .name-mask:nth-child(2) .name-word { transition-delay: 640ms; }
+html.motion.is-opened .name-mask:nth-child(3) .name-word { transition-delay: 760ms; }
+html.motion.is-opened .name-mask:nth-child(4) .name-word { transition-delay: 880ms; }
+
+html.motion .letterbox {
+  height: 16vh;
+  transition: transform 900ms var(--ease);
+}
+
+html.motion .letterbox-top { transform-origin: top center; }
+html.motion .letterbox-bottom { transform-origin: bottom center; }
+
+html.motion.is-opened .letterbox {
+  transform: scaleY(0.0625);
+}
+
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.reveal-mask-inner {
+  display: block;
+}
+
+html.motion .film-scene .reveal-mask-inner,
+html.motion .act-card .reveal-mask-inner,
+html.motion .chapter .reveal-mask-inner {
+  transform: translateY(110%);
+  transition: transform 780ms var(--ease);
+}
+
+html.motion .is-in .reveal-mask-inner {
+  transform: none;
+}
+
+html.motion .film-scene .scene-year,
+html.motion .act-card .act-kicker {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 640ms var(--ease), transform 640ms var(--ease);
+}
+
+html.motion .is-in .scene-year,
+html.motion .is-in .act-kicker {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion .film-scene .scene-italic,
+html.motion .act-card .scene-italic {
+  opacity: 0;
+  transition: opacity 700ms var(--ease) 180ms;
+}
+
+html.motion .is-in .scene-italic {
+  opacity: 1;
+}
+
+html.motion .scene-visual,
+html.motion .player,
+html.motion .bts-photo,
+html.motion .treatment-page {
+  opacity: 0;
+  transform: translateY(16px) scale(1.03);
+  transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+}
+
+html.motion .scene-visual.is-in,
+html.motion .player.is-in,
+html.motion .bts-photo.is-in,
+html.motion .treatment-page.is-in,
+html.motion .is-in .scene-visual,
+html.motion .is-in .player,
+html.motion .is-in .bts-photo,
+html.motion .is-in .treatment-page {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion #act-2 .act-inner {
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 900ms var(--ease), transform 900ms var(--ease);
+}
+
+html.motion #act-2.is-in .act-inner {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion .bts-photo img,
+html.motion .treatment-page img {
+  animation: kenburns 18s ease-in-out infinite alternate;
+}
+
+.bts-photo,
+.treatment-page,
+.screen-tile {
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.bts-photo:hover,
+.treatment-page:hover {
+  transform: translateY(-3px);
+}
 
 .hero .btn-ghost {
   color: #f8efe9;
@@ -1940,8 +2069,29 @@ p {
   }
 
   .reveal,
-  .scene-visual.reveal {
+  .scene-visual.reveal,
+  html.motion .hero-kicker,
+  html.motion .hero-leadin,
+  html.motion .hero-role,
+  html.motion .hero-lead,
+  html.motion .hero-note,
+  html.motion .hero-actions,
+  html.motion .name-word,
+  html.motion .film-scene .reveal-mask-inner,
+  html.motion .act-card .reveal-mask-inner,
+  html.motion .film-scene .scene-year,
+  html.motion .film-scene .scene-italic,
+  html.motion .scene-visual,
+  html.motion .player,
+  html.motion .bts-photo,
+  html.motion .treatment-page,
+  html.motion #act-2 .act-inner {
     opacity: 1;
+    transform: none;
+  }
+
+  html.motion .letterbox {
+    height: 10px;
     transform: none;
   }
 }
