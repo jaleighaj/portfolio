@@ -42,15 +42,15 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="opening" data-theme-section="opening" aria-labelledby="hero-name">
+    <section class="hero film-scene" id="opening" data-theme-section="opening" data-rail="story" aria-labelledby="hero-name">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <p class="hero-kicker">Digital Media &amp; Production · Houston, TX &amp; Los Angeles, CA</p>
         <p class="hero-leadin">The story of</p>
         <h1 id="hero-name">Jaleigha B. Jones</h1>
         <p class="hero-role">Producer · Content Strategy · Audience Growth</p>
-        <p class="hero-lead">Welcome in. I’m a producer first. I build digital media and production from the ground up — production management, on-set producing, video and multiplatform storytelling, and the audience growth that helps a story travel.</p>
-        <p class="hero-note">This is not a straight-line resume. It’s a walk through how the work actually happened.</p>
+        <p class="hero-lead">I’m a producer first. Digital media and production, from the first idea through the platforms.</p>
+        <p class="hero-note">Scroll the story like a film.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#story">Walk through my story ↓</a>
           <a class="btn btn-ghost" href="#visuals">Watch my work</a>
@@ -59,14 +59,348 @@
     </section>
 
     <div class="story-flow">
-      <section class="chapter" id="story" data-theme-section="story" aria-labelledby="story-title">
+      <!--
+        SCENE TEMPLATE — duplicate a .film-scene to add a later year.
+        Keep facts confirmed. Do not leave an empty placeholder scene on the page.
+        Scene numbers update automatically from document order.
+        Optional: add the same scene to SCENES in script.js as a checklist.
+
+        <section class="film-scene" data-theme-section="story" data-rail="story" aria-labelledby="scene-new-title">
+          <div class="wrap scene-wrap">
+            <p class="scene-kicker">Scene</p>
+            <p class="scene-year">YEAR</p>
+            <h2 id="scene-new-title">Scene title</h2>
+            <p class="scene-italic">One italic line.</p>
+            <p class="scene-body">One or two short sentences.</p>
+          </div>
+        </section>
+      -->
+
+      <section class="film-scene" id="story" data-theme-section="story" data-rail="story" aria-labelledby="scene-2014-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 01</p>
+          <p class="scene-year">2014</p>
+          <h2 id="scene-2014-title">Roll Camera</h2>
+          <p class="scene-italic">Where it started.</p>
+          <p class="scene-body">I began producing in 2014.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Producing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene" id="scene-2015" data-theme-section="story" data-rail="story" aria-labelledby="scene-2015-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 02</p>
+          <p class="scene-year">2015</p>
+          <h2 id="scene-2015-title">The News Desk</h2>
+          <p class="scene-italic">Local and national stories, reported and written.</p>
+          <p class="scene-body">I started a news show and learned to produce, film, and edit video packages.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Producing</li>
+              <li>Filming</li>
+              <li>Editing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene" id="scene-2016" data-theme-section="story" data-rail="story" aria-labelledby="scene-2016-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 03</p>
+          <p class="scene-year">2016</p>
+          <h2 id="scene-2016-title">Graduation</h2>
+          <p class="scene-italic">B.A., Sam Houston State University.</p>
+          <p class="scene-body">Mass Communication / Media Studies, Huntsville, TX.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Communication &amp; media studies</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene" id="scene-freelance" data-theme-section="story" data-rail="story" aria-labelledby="scene-freelance-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 04</p>
+          <p class="scene-year">2016 onward</p>
+          <h2 id="scene-freelance-title">Going Freelance</h2>
+          <p class="scene-italic">Finding where I fit in media and entertainment.</p>
+          <p class="scene-body">Short and long-form YouTube content, shot on my own gear or with freelancers I hired.</p>
+          <a class="text-link" href="https://www.youtube.com/channel/UCp2yqet0_TSjVvQFIdBoiiw" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Producing</li>
+              <li>Social &amp; digital video</li>
+              <li>Long-form &amp; short-form video</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene" id="scene-charlotte" data-theme-section="craft" data-rail="craft" aria-labelledby="scene-charlotte-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 05</p>
+          <p class="scene-year">Charlotte</p>
+          <h2 id="scene-charlotte-title">Graduate study</h2>
+          <p class="scene-italic">MA, Communication and Media Studies.</p>
+          <p class="scene-body">Queens University of Charlotte.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Communication &amp; media studies</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene" id="scene-athens" data-theme-section="craft" data-rail="craft" aria-labelledby="scene-athens-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 06</p>
+          <p class="scene-year">Athens</p>
+          <h2 id="scene-athens-title">Film school</h2>
+          <p class="scene-italic">MFA, Film, Television, and Digital Media.</p>
+          <p class="scene-body">The University of Georgia.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Film, television &amp; digital media</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene" id="rooms" data-theme-section="rooms" data-rail="rooms" aria-labelledby="scene-buffalo-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 07</p>
+          <p class="scene-year">2022</p>
+          <h2 id="scene-buffalo-title">Buffalo 8</h2>
+          <p class="scene-italic">Creative Development Intern · Santa Monica.</p>
+          <p class="scene-body">Script coverage, packaging, and an IMDb Pro database. May 2022 – Dec 2022.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Script coverage</li>
+              <li>Project packaging</li>
+              <li>Budget &amp; feasibility review</li>
+              <li>Industry research (IMDb Pro database)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene film-scene-work" id="visuals" data-theme-section="visuals" data-rail="visuals" aria-labelledby="scene-indie-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 08</p>
+          <p class="scene-year">2020–Present</p>
+          <h2 id="scene-indie-title">Independent producing</h2>
+          <p class="scene-italic">Houston and Los Angeles.</p>
+          <p class="scene-body">Story, visual direction, scripts, and multiplatform release. The reel gathers that producing work.</p>
+          <article class="story-moment">
+            <div class="moment-copy">
+              <p class="work-kicker">Producer / Visual Reel</p>
+              <h3>A reel of the producing and visual work</h3>
+              <a class="text-link" href="https://vimeo.com/953270788" target="_blank" rel="noopener noreferrer">Watch on Vimeo</a>
+            </div>
+            <div class="embed scene-visual">
+              <iframe
+                src="https://player.vimeo.com/video/953270788"
+                title="Producer / Visual Reel by Jaleigha B. Jones"
+                loading="lazy"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="skills-in-action">
+              <p class="skills-label">Skills in action</p>
+              <ul>
+                <li>Story development</li>
+                <li>Scripting</li>
+                <li>Directing</li>
+                <li>Editing</li>
+                <li>Content planning</li>
+                <li>Social &amp; digital video</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="film-scene film-scene-work" id="scene-sunday" data-theme-section="visuals" data-rail="visuals" aria-labelledby="scene-sunday-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 09</p>
+          <p class="scene-year">2020–2021</p>
+          <h2 id="scene-sunday-title">“Sunday Dinner”</h2>
+          <p class="scene-italic">with Gray Area Productions · averaged 10K views on YouTube.</p>
+          <p class="scene-body">A quirky couple settles into their new house but will never enjoy a Sunday alone. Four episodes plus a teaser.</p>
+          <article class="story-moment">
+            <div class="moment-copy">
+              <p class="work-kicker">Original series · Producer</p>
+              <h3>Watch a published episode</h3>
+              <a class="text-link" href="https://youtu.be/oMG9Utpo1Yc" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+            </div>
+            <div class="embed scene-visual">
+              <iframe
+                src="https://www.youtube.com/embed/oMG9Utpo1Yc"
+                title="Sunday Dinner — Original Series with Gray Area Productions"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="skills-in-action">
+              <p class="skills-label">Skills in action</p>
+              <ul>
+                <li>Producing</li>
+                <li>Series development</li>
+                <li>Multiplatform release</li>
+                <li>Audience growth</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="film-scene film-scene-work" id="scene-slm" data-theme-section="visuals" data-rail="visuals" aria-labelledby="scene-slm-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 10</p>
+          <p class="scene-year">OVO Sound</p>
+          <h2 id="scene-slm-title">“Somebody Loves Me”</h2>
+          <p class="scene-italic">PARTYNEXTDOOR x Drake · 180K+ views across YouTube and Instagram.</p>
+          <p class="scene-body">A music visual built for YouTube and Instagram.</p>
+          <!-- Add future produced-work stills by duplicating a .bts-photo figure inside the matching story moment. -->
+          <article class="story-moment story-moment-flip story-moment-with-stills">
+            <div class="moment-copy">
+              <p class="work-kicker">Music visual</p>
+              <h3>Watch the visual</h3>
+              <a class="text-link" href="https://youtu.be/7k7UlWqhdik" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+            </div>
+            <div class="embed scene-visual">
+              <iframe
+                src="https://www.youtube.com/embed/7k7UlWqhdik"
+                title="Somebody Loves Me — PARTYNEXTDOOR x Drake, music visual for OVO Sound"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="bts-grid">
+              <figure class="bts-photo scene-visual">
+                <img src="assets/images/bts-dinner-table.jpg" alt="On the set of Somebody Loves Me, Jaleigha B. Jones shows a camera monitor to a cast member at a candlelit dinner-table set while two actresses look on." loading="lazy" width="1600" height="1200">
+                <figcaption>On set · Somebody Loves Me</figcaption>
+              </figure>
+              <figure class="bts-photo scene-visual">
+                <img src="assets/images/bts-foyer-dolly.jpg" alt="On the set of Somebody Loves Me, a wide shot of a Victorian foyer shows a camera operator on a dolly track while Jaleigha B. Jones directs cast near the doorway." loading="lazy" width="1600" height="1200">
+                <figcaption>On set · Somebody Loves Me</figcaption>
+              </figure>
+            </div>
+            <div class="treatment-block">
+              <h3>Visual Treatment</h3>
+              <p>Concept, tone, characters, cinematography, location and budget.</p>
+              <div class="treatment-gallery">
+                <figure class="treatment-page scene-visual">
+                  <img src="assets/images/treatment/tp-cover-01.jpg" alt="Cover of the Somebody Loves Me visual treatment by Jaleigha B. Jones." loading="lazy" width="1400" height="788">
+                  <figcaption>Cover</figcaption>
+                </figure>
+                <figure class="treatment-page scene-visual">
+                  <img src="assets/images/treatment/tp-06.jpg" alt="Theme Exploration page from the Somebody Loves Me visual treatment." loading="lazy" width="1400" height="788">
+                  <figcaption>Theme Exploration</figcaption>
+                </figure>
+                <figure class="treatment-page scene-visual">
+                  <img src="assets/images/treatment/tp-07.jpg" alt="Tone page from the Somebody Loves Me visual treatment." loading="lazy" width="1400" height="788">
+                  <figcaption>Tone</figcaption>
+                </figure>
+                <figure class="treatment-page scene-visual">
+                  <img src="assets/images/treatment/tp-13.jpg" alt="Cinematography page from the Somebody Loves Me visual treatment." loading="lazy" width="1400" height="788">
+                  <figcaption>Cinematography</figcaption>
+                </figure>
+              </div>
+              <div class="treatment-actions">
+                <a class="btn btn-primary" href="assets/docs/somebody-loves-me-treatment.pdf" target="_blank" rel="noopener noreferrer">Read the full treatment</a>
+                <a class="btn btn-ghost" href="assets/docs/somebody-loves-me-treatment.pdf" download="somebody-loves-me-treatment.pdf">Download</a>
+              </div>
+            </div>
+            <div class="skills-in-action">
+              <p class="skills-label">Skills in action</p>
+              <ul>
+                <li>Concept development</li>
+                <li>Treatment writing</li>
+                <li>Budgeting</li>
+                <li>Producing</li>
+                <li>Visual direction</li>
+                <li>Talent &amp; crew coordination</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="film-scene" id="scene-kobe" data-theme-section="visuals" data-rail="credits" aria-labelledby="scene-kobe-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 11</p>
+          <p class="scene-year">HBO Max</p>
+          <h2 id="scene-kobe-title">“Kobe: The Making of a Legend”</h2>
+          <p class="scene-italic">Interview production.</p>
+          <p class="scene-body">Interviewed Tracy McGrady and Olympian Sheryl Swoopes.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Interview production</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene" id="scene-tubi" data-theme-section="visuals" data-rail="credits" aria-labelledby="scene-tubi-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 12</p>
+          <p class="scene-year">Tubi</p>
+          <h2 id="scene-tubi-title">“Make Yourself At Home”</h2>
+          <p class="scene-italic">Currently streaming on Tubi.</p>
+          <p class="scene-body">Producing credit.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Producing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene" id="scene-fx" data-theme-section="rooms" data-rail="rooms" aria-labelledby="scene-fx-title">
+        <div class="wrap scene-wrap">
+          <p class="scene-kicker">Scene 13</p>
+          <p class="scene-year">2024</p>
+          <h2 id="scene-fx-title">FX Networks</h2>
+          <p class="scene-italic">Original Programming Intern · Los Angeles.</p>
+          <p class="scene-body">FX and Hulu programming, including <em>Shōgun</em>, <em>American Horror Story</em>, and <em>The Bear</em>. Jan 2024 – Jun 2024.</p>
+          <div class="skills-in-action">
+            <p class="skills-label">Skills in action</p>
+            <ul>
+              <li>Story evaluation</li>
+              <li>Audience &amp; trend research</li>
+              <li>Programming strategy</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="film-scene film-scene-map chapter" id="connect-path" data-theme-section="story" data-rail="story" aria-labelledby="story-title">
         <div class="wrap chapter-wrap">
-          <div class="chapter-marker" aria-hidden="true"><span>01</span></div>
+          <div class="chapter-marker" aria-hidden="true"><span>·</span></div>
           <div class="chapter-body">
-            <p class="eyebrow">Chapter 01 · The Nonlinear Path</p>
-            <h2 id="story-title">How the worlds connect</h2>
-            <p class="story-beat">I didn’t take a straight path. I moved through Huntsville, Charlotte, Athens, Santa Monica, Los Angeles, and Houston, and each place taught me another part of how a story gets made and found.</p>
-            <p class="story-copy">Use the threads below to see how those places feed each other. Filter by the part of the practice you want to follow, then open a chapter.</p>
+            <p class="scene-kicker">Scene 14</p>
+            <p class="scene-year">The path</p>
+            <h2 id="story-title">How it all connects</h2>
+            <p class="scene-italic">Huntsville, Charlotte, Athens, Santa Monica, Los Angeles, Houston.</p>
+            <p class="scene-body">Filter a thread, then open a place.</p>
 
             <div class="thread-filters" role="toolbar" aria-label="Filter the path by thread">
               <button class="thread-btn is-active" type="button" data-thread="all" aria-pressed="true">All Threads</button>
@@ -152,7 +486,7 @@
               <button class="chapter-card" type="button" data-chapter="huntsville" data-threads="craft">
                 <span class="card-place">Huntsville, TX</span>
                 <span class="card-title">BA, Mass Communication / Media Studies</span>
-                <span class="card-org">Sam Houston State University</span>
+                <span class="card-org">Sam Houston State University · 2016</span>
               </button>
               <button class="chapter-card" type="button" data-chapter="charlotte" data-threads="craft strategy">
                 <span class="card-place">Charlotte, NC</span>
@@ -195,191 +529,14 @@
         </div>
       </section>
 
-      <section class="chapter" id="visuals" data-theme-section="visuals" aria-labelledby="visuals-title">
-        <div class="wrap chapter-wrap">
-          <div class="chapter-marker" aria-hidden="true"><span>02</span></div>
-          <div class="chapter-body">
-            <p class="eyebrow">Chapter 02 · Bringing Stories to Screen</p>
-            <h2 id="visuals-title">The work, as it was meant to be watched</h2>
-            <p class="story-beat">These are the pictures I want you to watch, and the set around them. Each one is a producing moment I carried from the first idea to the screen.</p>
-
-            <!-- Add future produced-work stills by duplicating a .bts-photo figure inside the matching story moment. -->
-            <article class="story-moment">
-              <div class="moment-copy">
-                <p class="work-kicker">Producer / Visual Reel</p>
-                <h3>A reel of the producing and visual work</h3>
-                <p>This reel gathers the digital media and production practice in one place: story, camera, edit, and the way a piece moves once it leaves the timeline.</p>
-                <a class="text-link" href="https://vimeo.com/953270788" target="_blank" rel="noopener noreferrer">Watch on Vimeo</a>
-              </div>
-              <div class="embed">
-                <iframe
-                  src="https://player.vimeo.com/video/953270788"
-                  title="Producer / Visual Reel by Jaleigha B. Jones"
-                  loading="lazy"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowfullscreen
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              </div>
-              <div class="skills-in-action">
-                <p class="skills-label">Skills in action</p>
-                <ul>
-                  <li>Story development</li>
-                  <li>Scripting</li>
-                  <li>Directing</li>
-                  <li>Editing</li>
-                  <li>Content planning</li>
-                  <li>Social &amp; digital video</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="story-moment story-moment-flip story-moment-with-stills">
-              <div class="moment-copy">
-                <p class="work-kicker">Music visual · OVO Sound</p>
-                <h3>“Somebody Loves Me”</h3>
-                <p class="work-meta">PARTYNEXTDOOR x Drake · 180K+ views across YouTube and Instagram</p>
-                <p>A music visual for PARTYNEXTDOOR x Drake on OVO Sound — digital storytelling built to live on YouTube and Instagram, and to keep traveling after the first watch.</p>
-                <a class="text-link" href="https://youtu.be/7k7UlWqhdik" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-              </div>
-              <div class="embed">
-                <iframe
-                  src="https://www.youtube.com/embed/7k7UlWqhdik"
-                  title="Somebody Loves Me — PARTYNEXTDOOR x Drake, music visual for OVO Sound"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              </div>
-              <!-- Behind-the-scenes stills for this project. Duplicate a .bts-photo figure to add more photos later. -->
-              <div class="bts-grid">
-                <figure class="bts-photo">
-                  <img src="assets/images/bts-dinner-table.jpg" alt="On the set of Somebody Loves Me, Jaleigha B. Jones shows a camera monitor to a cast member at a candlelit dinner-table set while two actresses look on." loading="lazy" width="1600" height="1200">
-                  <figcaption>On set · Somebody Loves Me</figcaption>
-                </figure>
-                <figure class="bts-photo">
-                  <img src="assets/images/bts-foyer-dolly.jpg" alt="On the set of Somebody Loves Me, a wide shot of a Victorian foyer shows a camera operator on a dolly track while Jaleigha B. Jones directs cast near the doorway." loading="lazy" width="1600" height="1200">
-                  <figcaption>On set · Somebody Loves Me</figcaption>
-                </figure>
-              </div>
-              <div class="treatment-block">
-                <h3>Visual Treatment</h3>
-                <p>The visual treatment I made for “Somebody Loves Me.” Concept, tone, characters, cinematography, location and budget.</p>
-                <div class="treatment-gallery">
-                  <figure class="treatment-page">
-                    <img src="assets/images/treatment/tp-cover-01.jpg" alt="Cover of the Somebody Loves Me visual treatment by Jaleigha B. Jones." loading="lazy" width="1400" height="788">
-                    <figcaption>Cover</figcaption>
-                  </figure>
-                  <figure class="treatment-page">
-                    <img src="assets/images/treatment/tp-06.jpg" alt="Theme Exploration page from the Somebody Loves Me visual treatment." loading="lazy" width="1400" height="788">
-                    <figcaption>Theme Exploration</figcaption>
-                  </figure>
-                  <figure class="treatment-page">
-                    <img src="assets/images/treatment/tp-07.jpg" alt="Tone page from the Somebody Loves Me visual treatment." loading="lazy" width="1400" height="788">
-                    <figcaption>Tone</figcaption>
-                  </figure>
-                  <figure class="treatment-page">
-                    <img src="assets/images/treatment/tp-13.jpg" alt="Cinematography page from the Somebody Loves Me visual treatment." loading="lazy" width="1400" height="788">
-                    <figcaption>Cinematography</figcaption>
-                  </figure>
-                </div>
-                <div class="treatment-actions">
-                  <a class="btn btn-primary" href="assets/docs/somebody-loves-me-treatment.pdf" target="_blank" rel="noopener noreferrer">Read the full treatment</a>
-                  <a class="btn btn-ghost" href="assets/docs/somebody-loves-me-treatment.pdf" download="somebody-loves-me-treatment.pdf">Download</a>
-                </div>
-              </div>
-              <div class="skills-in-action">
-                <p class="skills-label">Skills in action</p>
-                <ul>
-                  <li>Concept development</li>
-                  <li>Treatment writing</li>
-                  <li>Budgeting</li>
-                  <li>Producing</li>
-                  <li>Visual direction</li>
-                  <li>Talent &amp; crew coordination</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="story-moment">
-              <div class="moment-copy">
-                <p class="work-kicker">Original series · Producer, 2020–2021</p>
-                <h3>“Sunday Dinner”</h3>
-                <p class="work-meta">with Gray Area Productions · 4 episodes + teaser episode · averaged 10K views on YouTube</p>
-                <p>A quirky couple settles into their new house but will never enjoy a Sunday alone. I produced the series with Gray Area Productions. The player opens on a published episode; the series itself is four episodes plus a teaser.</p>
-                <a class="text-link" href="https://youtu.be/oMG9Utpo1Yc" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-              </div>
-              <div class="embed">
-                <iframe
-                  src="https://www.youtube.com/embed/oMG9Utpo1Yc"
-                  title="Sunday Dinner — Original Series with Gray Area Productions"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              </div>
-              <div class="skills-in-action">
-                <p class="skills-label">Skills in action</p>
-                <ul>
-                  <li>Producing</li>
-                  <li>Series development</li>
-                  <li>Multiplatform release</li>
-                  <li>Audience growth</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter" id="rooms" data-theme-section="rooms" aria-labelledby="rooms-title">
-        <div class="wrap chapter-wrap">
-          <div class="chapter-marker" aria-hidden="true"><span>03</span></div>
-          <div class="chapter-body">
-            <p class="eyebrow">Chapter 03 · Inside the Rooms</p>
-            <h2 id="rooms-title">Where the eye for the work got sharper</h2>
-            <p class="story-beat">I also learned in studio and network rooms. Those months showed me how a story is read, programmed, and found by an audience.</p>
-
-            <article class="room-beat">
-              <p class="work-kicker">Jan 2024 – Jun 2024 · Los Angeles, CA</p>
-              <h3>FX Networks</h3>
-              <p class="work-meta">Original Programming Intern</p>
-              <p>I supported creative development and programming for FX and Hulu, evaluated story concepts for brand alignment and cultural relevance, and researched viewer trends and audience growth opportunities. I was selected to collaborate on top productions including <em>Shōgun</em>, <em>American Horror Story</em>, and <em>The Bear</em> — rooms that trained the same eye I bring to digital media and production.</p>
-              <div class="skills-in-action">
-                <p class="skills-label">Skills in action</p>
-                <ul>
-                  <li>Story evaluation</li>
-                  <li>Audience &amp; trend research</li>
-                  <li>Programming strategy</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="room-beat">
-              <p class="work-kicker">May 2022 – Dec 2022 · Santa Monica, CA</p>
-              <h3>Buffalo 8</h3>
-              <p class="work-meta">Creative Development Intern</p>
-              <p>I wrote script coverage for original content and evaluated story concepts, production feasibility, budgets, and market positioning for network and studio packages. I sat in pitch meetings and writer sessions, and built an internal studio, network, and contact database in IMDb Pro. That development work sits beside the producing: story first, then whether it can actually be made and found.</p>
-              <div class="skills-in-action">
-                <p class="skills-label">Skills in action</p>
-                <ul>
-                  <li>Script coverage</li>
-                  <li>Project packaging</li>
-                  <li>Budget &amp; feasibility review</li>
-                  <li>Industry research (IMDb Pro database)</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter" id="credits" data-theme-section="rooms" aria-labelledby="credits-title">
+      <section class="film-scene film-scene-work chapter" id="credits" data-theme-section="rooms" data-rail="credits" aria-labelledby="credits-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>·</span></div>
           <div class="chapter-body">
-            <p class="eyebrow">Screen credits</p>
+            <p class="scene-kicker">Scene 15</p>
+            <p class="scene-year">Credits</p>
             <h2 id="credits-title">Produced, and still in motion</h2>
-            <p class="story-beat">These credits belong to the same story as the pictures above. They are the series, interviews, and platforms where the work still lives.</p>
+            <p class="scene-italic">Series, interviews, and the platforms where the work lives.</p>
 
             <div class="credit-stack">
               <article class="credit-beat">
@@ -450,39 +607,14 @@
         </div>
       </section>
 
-      <section class="chapter" id="craft" data-theme-section="craft" aria-labelledby="craft-title">
+      <section class="film-scene film-scene-work chapter" id="craft" data-theme-section="craft" data-rail="craft" aria-labelledby="craft-title">
         <div class="wrap chapter-wrap">
-          <div class="chapter-marker" aria-hidden="true"><span>04</span></div>
+          <div class="chapter-marker" aria-hidden="true"><span>·</span></div>
           <div class="chapter-body">
-            <p class="eyebrow">Chapter 04 · The Foundation &amp; Craft</p>
-            <h2 id="craft-title">The study and the toolkit behind the pictures</h2>
-            <p class="story-beat">Before the sets and the rooms, I studied how stories work. Three degrees, in three cities, still sit under the toolkit I use now.</p>
-
-            <ol class="degree-path">
-              <li>
-                <p class="work-kicker">Huntsville, TX</p>
-                <h3>BA, Mass Communication / Media Studies</h3>
-                <p>Sam Houston State University</p>
-              </li>
-              <li>
-                <p class="work-kicker">Charlotte, NC</p>
-                <h3>MA, Communication and Media Studies</h3>
-                <p>Queens University of Charlotte</p>
-              </li>
-              <li>
-                <p class="work-kicker">Athens, GA</p>
-                <h3>MFA, Film, Television, and Digital Media</h3>
-                <p>The University of Georgia</p>
-              </li>
-            </ol>
-
-            <div class="skills-in-action">
-              <p class="skills-label">Skills in action</p>
-              <ul>
-                <li>Film, television &amp; digital media</li>
-                <li>Communication &amp; media studies</li>
-              </ul>
-            </div>
+            <p class="scene-kicker">Scene 16</p>
+            <p class="scene-year">Craft</p>
+            <h2 id="craft-title">The toolkit behind the pictures</h2>
+            <p class="scene-italic">Cameras, edits, sound, and the platforms.</p>
 
             <div class="toolkit">
               <div>
@@ -516,10 +648,11 @@
         </div>
       </section>
 
-      <section class="chapter" id="bring" data-theme-section="craft" aria-labelledby="bring-title">
+      <section class="film-scene chapter" id="bring" data-theme-section="craft" data-rail="craft" aria-labelledby="bring-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>·</span></div>
           <div class="chapter-body">
+            <p class="scene-kicker">Scene 17</p>
             <p class="eyebrow">Before we connect</p>
             <h2 id="bring-title">What I bring to your next story</h2>
 
@@ -545,13 +678,14 @@
         </div>
       </section>
 
-      <section class="chapter closing" id="connect" data-theme-section="connect" aria-labelledby="connect-title">
+      <section class="film-scene chapter closing" id="connect" data-theme-section="connect" data-rail="connect" aria-labelledby="connect-title">
         <div class="wrap chapter-wrap">
           <div class="chapter-marker" aria-hidden="true"><span>·</span></div>
           <div class="chapter-body">
-            <p class="eyebrow">Closing scene</p>
+            <p class="scene-kicker">Closing scene</p>
             <h2 id="connect-title">Let’s tell the next story</h2>
-            <p class="story-copy">If you have a story that needs a producer — from the first idea through production management, the shoot, the edit, and the platforms — I’d love to hear it. I’m based in Houston and Los Angeles.</p>
+            <p class="scene-italic">Houston and Los Angeles.</p>
+            <p class="scene-body">If you have a story that needs a producer, I’d love to hear it.</p>
             <a class="contact-email" href="mailto:jaleigha.bjones@gmail.com">jaleigha.bjones@gmail.com</a>
             <div class="contact-links">
               <a href="https://www.linkedin.com/in/jaleigha-b-jjones/" target="_blank" rel="noopener noreferrer">LinkedIn</a>

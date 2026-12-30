@@ -1,11 +1,33 @@
-/* Story walkthrough: chapter rail, path explorer, progress cue, and scroll reveals. */
+/* Story walkthrough: chapter rail, path explorer, progress cue, and scroll reveals.
+   To add a later year, duplicate the SCENE TEMPLATE in index.html.
+   Scene numbers are assigned from document order. SCENES is a checklist of the current cut. */
+
+const SCENES = [
+  { year: "2014", title: "Roll Camera" },
+  { year: "2015", title: "The News Desk" },
+  { year: "2016", title: "Graduation" },
+  { year: "2016 onward", title: "Going Freelance" },
+  { year: "Charlotte", title: "Graduate study" },
+  { year: "Athens", title: "Film school" },
+  { year: "2022", title: "Buffalo 8" },
+  { year: "2020–Present", title: "Independent producing" },
+  { year: "2020–2021", title: "Sunday Dinner" },
+  { year: "OVO Sound", title: "Somebody Loves Me" },
+  { year: "HBO Max", title: "Kobe: The Making of a Legend" },
+  { year: "Tubi", title: "Make Yourself At Home" },
+  { year: "2024", title: "FX Networks" },
+  { year: "The path", title: "How it all connects" },
+  { year: "Credits", title: "Produced, and still in motion" },
+  { year: "Craft", title: "The toolkit behind the pictures" },
+  { year: "Recap", title: "What I bring to your next story" },
+];
 
 const CHAPTERS = {
   huntsville: {
     kicker: "Craft & Education",
     title: "Huntsville, TX",
     meta: "BA, Mass Communication / Media Studies · Sam Houston State University",
-    copy: "Undergraduate study in mass communication and media studies — an early foundation for the digital media and production work that followed.",
+    copy: "B.A. from Sam Houston State University in 2016, in mass communication and media studies.",
     threads: ["Craft & Education"],
   },
   charlotte: {
@@ -61,6 +83,7 @@ const CHAPTERS = {
   const railLinks = [...document.querySelectorAll(".rail-inner a")];
   const chapters = [...document.querySelectorAll("main section[id]")];
   const themeSections = [...document.querySelectorAll("[data-theme-section]")];
+  const filmScenes = [...document.querySelectorAll(".film-scene")].filter((scene) => scene.id !== "opening" && scene.id !== "connect");
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const THEME_COLORS = {
@@ -148,6 +171,11 @@ const CHAPTERS = {
     card.addEventListener("click", () => openFromControl(card));
   });
 
+  filmScenes.forEach((scene, index) => {
+    const kicker = scene.querySelector(".scene-kicker");
+    if (kicker) kicker.textContent = `Scene ${String(index + 1).padStart(2, "0")}`;
+  });
+
   selectChapter("houston");
   setThread("all");
 
@@ -164,7 +192,7 @@ const CHAPTERS = {
       const marker = 168;
       chapters.forEach((section) => {
         if (section.getBoundingClientRect().top <= marker) {
-          current = section.id === "opening" ? "story" : section.id === "bring" ? "craft" : section.id;
+          current = section.dataset.rail || (section.id === "opening" ? "story" : section.id);
         }
       });
     }
@@ -200,7 +228,7 @@ const CHAPTERS = {
   syncThemeFromViewport();
 
   if (!reduceMotion) {
-    const revealTargets = document.querySelectorAll(".story-moment, .bts-photo, .treatment-page, .room-beat, .credit-beat, .places-strip, .chapter-card, .degree-path li, .toolkit > div, .path-layout, .org-list, .skills-in-action, .bring-pillar");
+    const revealTargets = document.querySelectorAll(".film-scene .scene-wrap, .film-scene .chapter-body, .story-moment, .bts-photo, .treatment-page, .credit-beat, .places-strip, .chapter-card, .toolkit > div, .path-layout, .org-list, .skills-in-action, .bring-pillar, .scene-visual");
     revealTargets.forEach((el) => el.classList.add("reveal"));
     const observer = new IntersectionObserver(
       (entries) => {

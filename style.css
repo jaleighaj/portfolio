@@ -149,6 +149,17 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .hero,
+  .film-scene {
+    scroll-snap-align: start;
+  }
+}
+
 body {
   margin: 0;
   color: var(--page-ink);
@@ -454,13 +465,100 @@ p {
 }
 
 .hero,
-.chapter {
+.chapter,
+.film-scene {
   scroll-margin-top: 8.5rem;
 }
 
 .chapter {
   position: relative;
   padding: 4.6rem 0;
+}
+
+.film-scene {
+  position: relative;
+  min-height: calc(100vh - 8.5rem);
+  display: grid;
+  align-content: center;
+  padding: 5.2rem 0 4.4rem;
+}
+
+.hero.film-scene {
+  display: block;
+  min-height: 0;
+  padding: 6.2rem 0 5rem;
+}
+
+.film-scene-work,
+.film-scene-map {
+  min-height: 0;
+  align-content: start;
+}
+
+.scene-wrap {
+  max-width: 46rem;
+}
+
+.film-scene-work .scene-wrap,
+.film-scene-map .chapter-wrap,
+.film-scene.chapter .chapter-wrap {
+  max-width: none;
+}
+
+.scene-kicker {
+  margin: 0 0 0.7rem;
+  color: var(--page-accent);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.scene-year {
+  margin: 0 0 0.35rem;
+  color: var(--page-ink);
+  font-family: var(--display);
+  font-size: clamp(4.4rem, 13vw, 8.4rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.film-scene h2 {
+  margin-bottom: 0.7rem;
+}
+
+.scene-italic {
+  max-width: 36rem;
+  margin: 0 0 0.85rem;
+  color: var(--page-accent);
+  font-family: var(--accent);
+  font-size: clamp(1.18rem, 2.4vw, 1.45rem);
+  font-style: italic;
+  font-weight: var(--accent-weight);
+  line-height: 1.4;
+}
+
+.scene-body {
+  max-width: 36rem;
+  margin: 0 0 1rem;
+  color: var(--page-soft);
+  font-size: 1.08rem;
+}
+
+.film-scene .text-link {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.film-scene .skills-in-action {
+  margin-top: 1.3rem;
+}
+
+.film-scene-work .story-moment {
+  margin-top: 1.4rem;
 }
 
 .chapter-wrap {
@@ -1105,6 +1203,14 @@ p {
   transform: none;
 }
 
+.scene-visual.reveal {
+  transform: translateY(16px) scale(0.985);
+}
+
+.scene-visual.reveal.is-visible {
+  transform: none;
+}
+
 @media (max-width: 900px) {
   .path-layout,
   .story-moment,
@@ -1164,7 +1270,8 @@ p {
     width: min(calc(100% - 1.5rem), var(--wrap));
   }
 
-  .hero {
+  .hero,
+  .hero.film-scene {
     padding-top: 4.2rem;
   }
 
@@ -1177,8 +1284,14 @@ p {
     font-size: clamp(2.45rem, 12vw, 3.5rem);
   }
 
-  .chapter {
+  .chapter,
+  .film-scene {
+    min-height: 0;
     padding: 3.4rem 0;
+  }
+
+  .scene-year {
+    font-size: clamp(3.4rem, 18vw, 5.2rem);
   }
 
   .chapter-wrap {
@@ -1212,7 +1325,8 @@ p {
     transition: none !important;
   }
 
-  .reveal {
+  .reveal,
+  .scene-visual.reveal {
     opacity: 1;
     transform: none;
   }
