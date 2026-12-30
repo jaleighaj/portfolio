@@ -523,11 +523,17 @@ p {
 
 .film-strip li {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: 0.8rem;
+  align-items: start;
   padding: 0.7rem 1.1rem;
   border-bottom: 1px solid rgba(74, 32, 48, 0.12);
   text-align: left;
+}
+
+.film-strip li > span:last-child {
+  line-height: 1.45;
+  overflow-wrap: break-word;
 }
 
 .film-strip li:last-child {
