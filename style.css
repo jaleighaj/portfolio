@@ -373,6 +373,10 @@ p {
   display: none;
 }
 
+.hero-sep {
+  padding: 0 0.15em;
+}
+
 .hero-leadin {
   margin: 0 0 0.35rem;
   color: var(--page-accent);
@@ -1298,6 +1302,10 @@ p {
 
   .hero-break {
     display: block;
+  }
+
+  .hero-sep {
+    display: none;
   }
 
   h1 {
