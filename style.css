@@ -600,6 +600,13 @@ p {
   text-transform: uppercase;
 }
 
+.scene-year-long {
+  max-width: 14ch;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+}
+
 .film-scene h2 {
   margin-bottom: 0.7rem;
 }
@@ -1852,6 +1859,50 @@ html.motion .treatment-page img {
   width: min(calc(100% - 2.5rem), 1180px);
 }
 
+.outbound-poster {
+  display: block;
+  margin: 0 0 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(248, 239, 233, 0.22);
+  border-radius: 0.4rem;
+  color: #f8efe9;
+  text-decoration: none;
+  background: #09060a;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.outbound-poster-card {
+  display: grid;
+  place-content: center;
+  gap: 0.45rem;
+  min-height: 16rem;
+  aspect-ratio: 16 / 9;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(138, 52, 78, 0.42), transparent 58%),
+    linear-gradient(160deg, #3a1826, #120b10 70%);
+}
+
+.outbound-poster-card .work-kicker {
+  margin: 0;
+  color: #f0c2c8;
+}
+
+.outbound-poster-card strong {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.outbound-poster-card span:last-child {
+  font-family: var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f0c2c8;
+}
+
 .player {
   position: relative;
   width: 100%;
@@ -1954,6 +2005,14 @@ html.motion .treatment-page img {
   font-size: clamp(2.4rem, 5vw, 4rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.tile-still-credit-long {
+  padding: 1rem 1.1rem;
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-align: center;
 }
 
 .tile-copy {

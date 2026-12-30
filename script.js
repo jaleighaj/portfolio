@@ -33,7 +33,7 @@ const SCENES = [
   { year: "2023", title: "Make Yourself At Home" },
   { year: "2020–Present", title: "Creative Producer" },
   { year: "OVO Sound", title: "Somebody Loves Me" },
-  { year: "HBO Max", title: "Kobe: The Making of a Legend" },
+  { year: "CNN Sports · Streaming on HBO Max", title: "Kobe: The Making of a Legend" },
   { year: "2024", title: "FX Networks" },
   { year: "The path", title: "How it all connects" },
   { year: "Credits", title: "Produced, and still in motion" },
