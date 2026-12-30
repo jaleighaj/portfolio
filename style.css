@@ -1529,10 +1529,20 @@ p {
     radial-gradient(circle at 50% 40%, rgba(122, 42, 68, 0.34), transparent 58%);
 }
 
-.hero-inner,
-.hero-slate {
+.hero.film-scene > .hero-inner,
+.hero .hero-slate {
   position: relative;
   z-index: 2;
+}
+
+.hero-kicker,
+.hero-leadin,
+.hero h1,
+.hero-role,
+.hero-lead,
+.hero-note,
+.hero-slate {
+  text-shadow: 0 2px 22px rgba(12, 6, 10, 0.78);
 }
 
 .hero-slate {

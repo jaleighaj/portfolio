@@ -257,16 +257,45 @@ const CHAPTERS = {
       frame.tabIndex = -1;
       let settled = false;
       const timer = window.setTimeout(() => {
-        if (!settled) failLoop(frame);
-      }, 8000);
+        if (!settled) {
+          window.removeEventListener("message", onMessage);
+          failLoop(frame);
+        }
+      }, 12000);
+      const tellPlayer = (method, value) => {
+        frame.contentWindow?.postMessage(JSON.stringify(value ? { method, value } : { method }), "*");
+      };
+      const onMessage = (event) => {
+        if (!String(event.origin).includes("vimeo.com")) return;
+        let data = event.data;
+        if (typeof data === "string") {
+          try { data = JSON.parse(data); } catch { return; }
+        }
+        if (!data || typeof data !== "object") return;
+        if (data.event === "ready") {
+          tellPlayer("addEventListener", "play");
+          tellPlayer("addEventListener", "playing");
+          tellPlayer("addEventListener", "playProgress");
+          tellPlayer("play");
+        }
+        if (data.event === "play" || data.event === "playing" || data.event === "playProgress") {
+          settled = true;
+          window.clearTimeout(timer);
+          window.removeEventListener("message", onMessage);
+          markPlaying();
+        }
+      };
+      window.addEventListener("message", onMessage);
       frame.addEventListener("load", () => {
-        settled = true;
-        window.clearTimeout(timer);
-        markPlaying();
+        tellPlayer("addEventListener", "play");
+        tellPlayer("addEventListener", "playing");
+        tellPlayer("addEventListener", "playProgress");
+        tellPlayer("play");
       });
       frame.addEventListener("error", () => {
         settled = true;
         window.clearTimeout(timer);
+        window.removeEventListener("message", onMessage);
         failLoop(frame);
       });
       heroMedia.appendChild(frame);
