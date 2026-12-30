@@ -1473,31 +1473,57 @@ p {
 .letterbox-top { top: 0; }
 .letterbox-bottom { bottom: 0; }
 
-.hero-stills,
-.hero-still {
+.hero-media,
+.hero-poster,
+.hero-loop {
   position: absolute;
   inset: 0;
 }
 
-.hero-still {
+.hero-media {
+  z-index: 0;
+  overflow: hidden;
+  background: #140c12;
+}
+
+.hero-poster,
+.hero-loop {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 32% 42%;
-  filter: grayscale(0.2) contrast(1.04) sepia(0.18);
-  opacity: 0;
-  transition: opacity 1.4s var(--ease);
+  border: 0;
+  pointer-events: none;
 }
 
-.hero-still.is-active {
-  opacity: 0.72;
-  animation: kenburns 24s ease-in-out infinite alternate;
+.hero-poster {
+  filter: grayscale(0.15) contrast(1.04) sepia(0.12);
+}
+
+.hero-loop {
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+
+.hero-media.is-playing .hero-loop {
+  opacity: 1;
+}
+
+.hero-loop-frame {
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-width: 177.78vh;
+  min-height: 100vh;
+  transform: translate(-50%, -50%);
 }
 
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
     linear-gradient(180deg, rgba(28, 12, 20, 0.62), rgba(42, 18, 32, 0.78) 52%, rgba(20, 12, 18, 0.9)),
     radial-gradient(circle at 50% 40%, rgba(122, 42, 68, 0.34), transparent 58%);
@@ -1506,7 +1532,7 @@ p {
 .hero-inner,
 .hero-slate {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .hero-slate {
@@ -2075,6 +2101,10 @@ html.motion .treatment-page img {
   html.motion #act-2 .act-inner {
     opacity: 1;
     transform: none;
+  }
+
+  .hero-loop {
+    display: none;
   }
 
   html.motion .letterbox {

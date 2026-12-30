@@ -2,10 +2,14 @@
    To add a later year, duplicate the SCENE TEMPLATE in index.html.
    Scene numbers are assigned from document order. SCENES is a checklist of the current cut. */
 
-// Add another BTS path here to crossfade the hero background.
-const HERO_PHOTOS = [
-  "assets/images/bts-foyer-dolly.jpg",
-];
+// Hero background loop. Leave mp4 and webm empty to use the Vimeo reel.
+// To self-host later, set mp4 and/or webm to a file path and the embed is skipped.
+const HERO_LOOP = {
+  poster: "assets/images/bts-foyer-dolly.jpg",
+  vimeoId: "953270788",
+  mp4: "",
+  webm: "",
+};
 
 // Add a company name here later. Do not add OVO Sound or Kinetic Content until asked.
 const MARQUEE_COMPANIES = [
@@ -206,19 +210,66 @@ const CHAPTERS = {
   selectChapter("houston");
   setThread("all");
 
-  const heroStills = document.getElementById("hero-stills");
-  if (heroStills && HERO_PHOTOS.length) {
-    heroStills.innerHTML = HERO_PHOTOS.map((src, index) => (
-      `<img class="hero-still${index === 0 ? " is-active" : ""}" src="${src}" alt="">`
-    )).join("");
-    if (HERO_PHOTOS.length > 1 && !reduceMotion) {
-      let photoIndex = 0;
-      window.setInterval(() => {
-        const frames = [...heroStills.querySelectorAll(".hero-still")];
-        frames[photoIndex]?.classList.remove("is-active");
-        photoIndex = (photoIndex + 1) % frames.length;
-        frames[photoIndex]?.classList.add("is-active");
-      }, 7000);
+  const heroMedia = document.getElementById("hero-media");
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  if (heroMedia && !reduceMotion && !saveData) {
+    const markPlaying = () => heroMedia.classList.add("is-playing");
+    const failLoop = (node) => {
+      node?.remove();
+      heroMedia.classList.remove("is-playing");
+    };
+
+    if (HERO_LOOP.mp4 || HERO_LOOP.webm) {
+      const video = document.createElement("video");
+      video.className = "hero-loop";
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.controls = false;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.poster = HERO_LOOP.poster;
+      if (HERO_LOOP.webm) {
+        const webm = document.createElement("source");
+        webm.src = HERO_LOOP.webm;
+        webm.type = "video/webm";
+        video.appendChild(webm);
+      }
+      if (HERO_LOOP.mp4) {
+        const mp4 = document.createElement("source");
+        mp4.src = HERO_LOOP.mp4;
+        mp4.type = "video/mp4";
+        video.appendChild(mp4);
+      }
+      video.addEventListener("playing", markPlaying);
+      video.addEventListener("error", () => failLoop(video));
+      heroMedia.appendChild(video);
+      video.play().catch(() => failLoop(video));
+    } else if (HERO_LOOP.vimeoId) {
+      const frame = document.createElement("iframe");
+      frame.className = "hero-loop hero-loop-frame";
+      frame.src = `https://player.vimeo.com/video/${HERO_LOOP.vimeoId}?background=1&autoplay=1&muted=1&loop=1&controls=0&playsinline=1`;
+      frame.title = "Producer reel background";
+      frame.allow = "autoplay; fullscreen; picture-in-picture";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.tabIndex = -1;
+      let settled = false;
+      const timer = window.setTimeout(() => {
+        if (!settled) failLoop(frame);
+      }, 8000);
+      frame.addEventListener("load", () => {
+        settled = true;
+        window.clearTimeout(timer);
+        markPlaying();
+      });
+      frame.addEventListener("error", () => {
+        settled = true;
+        window.clearTimeout(timer);
+        failLoop(frame);
+      });
+      heroMedia.appendChild(frame);
     }
   }
 
