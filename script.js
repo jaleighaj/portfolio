@@ -10,7 +10,7 @@ const SCENES = [
   { year: "Charlotte", title: "Graduate study" },
   { year: "Athens", title: "Film school" },
   { year: "2022", title: "Buffalo 8" },
-  { year: "2020–Present", title: "Independent producing" },
+  { year: "2020–Present", title: "Creative Producer" },
   { year: "2020–2021", title: "Sunday Dinner" },
   { year: "OVO Sound", title: "Somebody Loves Me" },
   { year: "HBO Max", title: "Kobe: The Making of a Legend" },
@@ -61,8 +61,8 @@ const CHAPTERS = {
   houston: {
     kicker: "On Set & Producing · Audience & Strategy",
     title: "Houston, TX",
-    meta: "Creative Producer — Independent · Houston, TX & Los Angeles, CA · Apr 2020 – Present",
-    copy: "Independent producing: story concepts, visual direction, scripts, post-production coordination, and multiplatform release. Producing since 2014.",
+    meta: "Creative Producer · Houston, TX & Los Angeles, CA · Apr 2020 – Present",
+    copy: "Creative Producer work: story concepts, visual direction, scripts, post-production coordination, and multiplatform release. Producing since 2014.",
     threads: ["On Set & Producing", "Audience & Strategy"],
   },
 };
