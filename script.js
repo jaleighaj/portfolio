@@ -25,14 +25,20 @@ const SCENES = [
   { year: "Reel", title: "Producer Reel" },
   { year: "2025", title: "Somebody Loves Me" },
   { year: "2024", title: "FX Networks" },
-  { year: "CNN Sports · Streaming on HBO Max", title: "Kobe: The Making of a Legend" },
-  { year: "2023", title: "Make Yourself At Home" },
   { year: "2020", title: "Sunday Dinner" },
-  { year: "2022", title: "Buffalo 8" },
-  { year: "2022–2023", title: "UGA producer credits" },
+  { year: "Films", title: "Features, shorts and documentaries" },
   { year: "2014–2023", title: "How I got here" },
   { year: "Tools", title: "Tools of the trade" },
   { year: "Recap", title: "What I bring" },
+];
+
+// Swap a poster path or link here later. Leave href empty for a non-clickable card.
+const FILMS = [
+  { title: "Make Yourself At Home", poster: "assets/images/films/myah-card.jpg", href: "https://tubitv.com/movies/100053767/make-yourself-at-home" },
+  { title: "Kobe: The Making of a Legend", poster: "assets/images/films/kobe-card.jpg", href: "https://www.cnn.com/videos/title-2545174" },
+  { title: "Between You and Me", poster: "assets/images/films/between-card.jpg", href: "https://www.imdb.com/title/tt27132898/" },
+  { title: "Last Straw", poster: "", href: "" },
+  { title: "The Blouse", poster: "assets/images/films/blouse-card.jpg", href: "" },
 ];
 
 const CHAPTERS = {
@@ -204,6 +210,38 @@ const CHAPTERS = {
   if (storyMap) {
     selectChapter("houston");
     setThread("all");
+  }
+
+  const filmsTrack = document.getElementById("films-track");
+  const filmsCount = document.getElementById("films-count");
+  if (filmsTrack) {
+    const cards = [...filmsTrack.querySelectorAll(".film-card")];
+    const scrollFilms = (direction) => {
+      const card = cards[0];
+      const step = card ? card.getBoundingClientRect().width + 22 : 280;
+      filmsTrack.scrollBy({ left: direction * step, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    const updateFilmsCount = () => {
+      if (!filmsCount || !cards.length) return;
+      const card = cards[0];
+      const step = card.getBoundingClientRect().width + 22;
+      const index = Math.min(cards.length, Math.max(1, Math.round(filmsTrack.scrollLeft / step) + 1));
+      filmsCount.textContent = `${String(index).padStart(2, "0")} — ${String(cards.length).padStart(2, "0")} / Films`;
+    };
+    document.querySelectorAll("[data-films-dir]").forEach((button) => {
+      button.addEventListener("click", () => scrollFilms(Number(button.dataset.filmsDir)));
+    });
+    filmsTrack.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        scrollFilms(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        scrollFilms(-1);
+      }
+    });
+    filmsTrack.addEventListener("scroll", updateFilmsCount, { passive: true });
+    updateFilmsCount();
   }
 
   const heroMedia = document.getElementById("hero-media");
