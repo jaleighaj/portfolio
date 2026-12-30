@@ -7,7 +7,7 @@ const SCENES = [
   { year: "2015", title: "The News Desk" },
   { year: "2016", title: "Graduation" },
   { year: "2016 onward", title: "Going Freelance" },
-  { year: "Charlotte", title: "Graduate study" },
+  { year: "2018–2019", title: "Back to School" },
   { year: "Athens", title: "Film school" },
   { year: "2022", title: "Buffalo 8" },
   { year: "2020–Present", title: "Creative Producer" },
@@ -33,8 +33,8 @@ const CHAPTERS = {
   charlotte: {
     kicker: "Craft & Education · Audience & Strategy",
     title: "Charlotte, NC",
-    meta: "MA, Communication and Media Studies · Queens University of Charlotte",
-    copy: "Graduate study in communication and media studies, deepening how stories move and how audiences meet them.",
+    meta: "M.A., Communication & Media Studies · Queens University of Charlotte · 2018–2019",
+    copy: "Organizational communication for change, structure, employee engagement, and clear systems.",
     threads: ["Craft & Education", "Audience & Strategy"],
   },
   athens: {
