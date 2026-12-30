@@ -200,7 +200,7 @@ const CHAPTERS = {
   syncThemeFromViewport();
 
   if (!reduceMotion) {
-    const revealTargets = document.querySelectorAll(".story-moment, .bts-photo, .room-beat, .credit-beat, .places-strip, .chapter-card, .degree-path li, .toolkit > div, .path-layout, .org-list");
+    const revealTargets = document.querySelectorAll(".story-moment, .bts-photo, .treatment-page, .room-beat, .credit-beat, .places-strip, .chapter-card, .degree-path li, .toolkit > div, .path-layout, .org-list");
     revealTargets.forEach((el) => el.classList.add("reveal"));
     const observer = new IntersectionObserver(
       (entries) => {

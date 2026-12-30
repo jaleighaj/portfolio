@@ -693,7 +693,8 @@ p {
   grid-template-columns: 1.15fr 0.85fr;
   grid-template-areas:
     "media copy"
-    "stills stills";
+    "stills stills"
+    "treatment treatment";
   align-items: start;
 }
 
@@ -709,6 +710,57 @@ p {
 .story-moment-with-stills .bts-grid {
   grid-area: stills;
   margin: 0.2rem 0 0;
+}
+
+.treatment-block {
+  grid-area: treatment;
+  margin-top: 0.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.treatment-block h3 {
+  margin-bottom: 0.45rem;
+}
+
+.treatment-block > p {
+  color: var(--page-soft);
+}
+
+.treatment-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0 1.1rem;
+}
+
+.treatment-page {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  border: 1px solid var(--line);
+  background: #1b1418;
+}
+
+.treatment-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.treatment-page figcaption {
+  padding: 0.45rem 0.6rem 0.55rem;
+  color: var(--page-soft);
+  font-size: 0.78rem;
+  background: var(--card-bg);
+}
+
+.treatment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
 }
 
 .embed {
@@ -912,7 +964,12 @@ p {
     grid-template-areas:
       "copy"
       "media"
-      "stills";
+      "stills"
+      "treatment";
+  }
+
+  .treatment-gallery {
+    grid-template-columns: 1fr 1fr;
   }
 
   .chapter-cards {
