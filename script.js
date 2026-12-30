@@ -2,6 +2,21 @@
    To add a later year, duplicate the SCENE TEMPLATE in index.html.
    Scene numbers are assigned from document order. SCENES is a checklist of the current cut. */
 
+// Add another BTS path here to crossfade the hero background.
+const HERO_PHOTOS = [
+  "assets/images/bts-foyer-dolly.jpg",
+];
+
+// Add a company name here later. Do not add OVO Sound or Kinetic Content until asked.
+const MARQUEE_COMPANIES = [
+  "FX Networks",
+  "Hulu",
+  "HBO Max",
+  "Tubi",
+  "Buffalo 8",
+  "Gray Area Productions",
+];
+
 const SCENES = [
   { year: "2014–2019", title: "The Early Years" },
   { year: "2020", title: "Sunday Dinner" },
@@ -190,6 +205,28 @@ const CHAPTERS = {
 
   selectChapter("houston");
   setThread("all");
+
+  const heroStills = document.getElementById("hero-stills");
+  if (heroStills && HERO_PHOTOS.length) {
+    heroStills.innerHTML = HERO_PHOTOS.map((src, index) => (
+      `<img class="hero-still${index === 0 ? " is-active" : ""}" src="${src}" alt="">`
+    )).join("");
+    if (HERO_PHOTOS.length > 1 && !reduceMotion) {
+      let photoIndex = 0;
+      window.setInterval(() => {
+        const frames = [...heroStills.querySelectorAll(".hero-still")];
+        frames[photoIndex]?.classList.remove("is-active");
+        photoIndex = (photoIndex + 1) % frames.length;
+        frames[photoIndex]?.classList.add("is-active");
+      }, 7000);
+    }
+  }
+
+  const marqueeTrack = document.querySelector(".marquee-track");
+  if (marqueeTrack && MARQUEE_COMPANIES.length) {
+    const marks = MARQUEE_COMPANIES.map((name) => `<span>${name}</span>`).join("");
+    marqueeTrack.innerHTML = marks + marks;
+  }
 
   const updateChrome = () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
