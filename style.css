@@ -149,17 +149,6 @@ html {
   scroll-behavior: smooth;
 }
 
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-
-  .hero,
-  .film-scene {
-    scroll-snap-align: start;
-  }
-}
-
 body {
   margin: 0;
   color: var(--page-ink);
@@ -497,6 +486,23 @@ p {
 
 .scene-wrap {
   max-width: 46rem;
+  margin-inline: auto;
+  text-align: left;
+}
+
+@media (min-width: 901px) {
+  .film-scene:not(.film-scene-work):not(.film-scene-map):not(.chapter) .scene-wrap {
+    text-align: center;
+  }
+
+  .film-scene:not(.film-scene-work):not(.film-scene-map):not(.chapter) .scene-italic,
+  .film-scene:not(.film-scene-work):not(.film-scene-map):not(.chapter) .scene-body {
+    margin-inline: auto;
+  }
+
+  .film-scene:not(.film-scene-work):not(.film-scene-map):not(.chapter) .skills-in-action ul {
+    justify-content: center;
+  }
 }
 
 .film-scene-work .scene-wrap,
