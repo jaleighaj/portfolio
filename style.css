@@ -1650,6 +1650,10 @@ p {
   margin-top: 1.4rem;
 }
 
+.screening-grid .screen-tile:last-child {
+  grid-column: 1 / -1;
+}
+
 .screen-tile {
   position: relative;
   display: block;
