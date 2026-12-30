@@ -251,6 +251,17 @@ p {
   font-size: 1.12rem;
 }
 
+.story-beat {
+  max-width: 40rem;
+  margin: 0 0 1.35rem;
+  color: var(--page-ink);
+  font-family: var(--accent);
+  font-size: clamp(1.18rem, 2.4vw, 1.42rem);
+  font-style: italic;
+  font-weight: var(--accent-weight);
+  line-height: 1.45;
+}
+
 /* Header + chapter rail */
 
 .site-header {
@@ -752,7 +763,8 @@ p {
   grid-template-areas:
     "media copy"
     "stills stills"
-    "treatment treatment";
+    "treatment treatment"
+    "skills skills";
   align-items: start;
 }
 
@@ -775,6 +787,15 @@ p {
   margin-top: 0.4rem;
   padding-top: 1.1rem;
   border-top: 1px solid var(--line);
+}
+
+.story-moment .skills-in-action {
+  grid-column: 1 / -1;
+}
+
+.story-moment-with-stills .skills-in-action {
+  grid-area: skills;
+  margin-top: 0.35rem;
 }
 
 .treatment-block h3 {
@@ -949,6 +970,74 @@ p {
   color: var(--page-soft);
 }
 
+.skills-in-action {
+  margin-top: 1.15rem;
+}
+
+.skills-label {
+  margin: 0 0 0.55rem;
+  color: var(--page-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.skills-in-action ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skills-in-action li {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  background: var(--card-bg);
+  color: var(--card-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.room-beat .skills-in-action,
+.credit-beat .skills-in-action {
+  margin-top: 1rem;
+}
+
+.room-beat .skills-in-action li,
+.credit-beat .skills-in-action li {
+  background: transparent;
+}
+
+.bring-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.bring-pillar {
+  padding: 1.2rem 1.3rem 1.3rem;
+  background: var(--card-bg);
+  color: var(--card-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.bring-pillar h3 {
+  margin-bottom: 0.55rem;
+}
+
+.bring-pillar p {
+  margin: 0;
+  color: var(--page-soft);
+}
+
 /* Closing */
 
 .closing {
@@ -1036,7 +1125,12 @@ p {
       "copy"
       "media"
       "stills"
-      "treatment";
+      "treatment"
+      "skills";
+  }
+
+  .bring-grid {
+    grid-template-columns: 1fr;
   }
 
   .treatment-gallery {

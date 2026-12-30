@@ -164,7 +164,7 @@ const CHAPTERS = {
       const marker = 168;
       chapters.forEach((section) => {
         if (section.getBoundingClientRect().top <= marker) {
-          current = section.id === "opening" ? "story" : section.id;
+          current = section.id === "opening" ? "story" : section.id === "bring" ? "craft" : section.id;
         }
       });
     }
@@ -200,7 +200,7 @@ const CHAPTERS = {
   syncThemeFromViewport();
 
   if (!reduceMotion) {
-    const revealTargets = document.querySelectorAll(".story-moment, .bts-photo, .treatment-page, .room-beat, .credit-beat, .places-strip, .chapter-card, .degree-path li, .toolkit > div, .path-layout, .org-list");
+    const revealTargets = document.querySelectorAll(".story-moment, .bts-photo, .treatment-page, .room-beat, .credit-beat, .places-strip, .chapter-card, .degree-path li, .toolkit > div, .path-layout, .org-list, .skills-in-action, .bring-pillar");
     revealTargets.forEach((el) => el.classList.add("reveal"));
     const observer = new IntersectionObserver(
       (entries) => {
