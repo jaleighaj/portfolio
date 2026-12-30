@@ -62,7 +62,7 @@ const CHAPTERS = {
     kicker: "On Set & Producing · Audience & Strategy",
     title: "Houston, TX",
     meta: "Creative Producer — Independent · Houston, TX & Los Angeles, CA · Apr 2020 – Present",
-    copy: "Independent digital media and production: story concepts, visual direction, scripts, post-production coordination, and multiplatform release so the work can be found and watched.",
+    copy: "Independent producing: story concepts, visual direction, scripts, post-production coordination, and multiplatform release. Producing since 2014.",
     threads: ["On Set & Producing", "Audience & Strategy"],
   },
 };
