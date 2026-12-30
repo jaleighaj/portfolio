@@ -1650,8 +1650,10 @@ p {
   margin-top: 1.4rem;
 }
 
-.screening-grid .screen-tile:last-child {
-  grid-column: 1 / -1;
+@media (min-width: 901px) {
+  .screening-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .screen-tile {
