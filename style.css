@@ -1135,6 +1135,7 @@ p {
 
 .bring-pillar h3 {
   margin-bottom: 0.55rem;
+  line-height: 1.05;
 }
 
 .bring-pillar p {
@@ -1282,8 +1283,13 @@ p {
   }
 
   .hero-role {
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     line-height: 1.5;
+  }
+
+  .hero-kicker {
+    letter-spacing: 0.14em;
+    line-height: 1.55;
   }
 
   h1 {
