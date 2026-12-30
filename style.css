@@ -851,7 +851,11 @@ p {
 .film-poster:hover .film-kobe-sub,
 .film-poster:focus-visible .film-kobe-sub,
 .film-poster:hover .film-kobe-top,
-.film-poster:focus-visible .film-kobe-top {
+.film-poster:focus-visible .film-kobe-top,
+.film-poster:hover .film-blouse-title,
+.film-poster:focus-visible .film-blouse-title,
+.film-poster:hover .film-soon-note,
+.film-poster:focus-visible .film-soon-note {
   opacity: 0;
 }
 

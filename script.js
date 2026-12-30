@@ -37,8 +37,8 @@ const FILMS = [
   { title: "Make Yourself At Home", poster: "assets/images/films/myah-card.jpg", href: "https://tubitv.com/movies/100053767/make-yourself-at-home" },
   { title: "Kobe: The Making of a Legend", poster: "assets/images/films/kobe-card.jpg", href: "https://www.cnn.com/videos/title-2545174" },
   { title: "Between You and Me", poster: "assets/images/films/between-card.jpg", href: "https://www.imdb.com/title/tt27132898/" },
-  { title: "Last Straw", poster: "", href: "" },
-  { title: "The Blouse", poster: "assets/images/films/blouse-card.jpg", href: "" },
+  { title: "Last Straw", poster: "", href: "https://www.imdb.com/title/tt28328564/" },
+  { title: "The Blouse", poster: "assets/images/films/blouse-card.jpg", href: "https://www.tiktok.com/t/YPJeFw6Ltq/" },
 ];
 
 const CHAPTERS = {
