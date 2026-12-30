@@ -369,6 +369,10 @@ p {
   text-transform: uppercase;
 }
 
+.hero-break {
+  display: none;
+}
+
 .hero-leadin {
   margin: 0 0 0.35rem;
   color: var(--page-accent);
@@ -1283,13 +1287,17 @@ p {
   }
 
   .hero-role {
-    letter-spacing: 0.1em;
+    letter-spacing: 0.16em;
     line-height: 1.5;
   }
 
   .hero-kicker {
     letter-spacing: 0.14em;
     line-height: 1.55;
+  }
+
+  .hero-break {
+    display: block;
   }
 
   h1 {
