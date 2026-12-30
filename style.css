@@ -493,9 +493,54 @@ p {
 }
 
 .film-scene-work,
-.film-scene-map {
+.film-scene-map,
+.film-scene-compact {
   min-height: 0;
   align-content: start;
+}
+
+.film-strip {
+  display: grid;
+  gap: 0;
+  margin: 1.4rem 0 0;
+  padding: 0.4rem 0;
+  list-style: none;
+  border-block: 1px solid rgba(74, 32, 48, 0.18);
+  background:
+    radial-gradient(circle, rgba(74, 32, 48, 0.28) 1.5px, transparent 1.7px) 0 0 / 14px 14px,
+    radial-gradient(circle, rgba(74, 32, 48, 0.28) 1.5px, transparent 1.7px) 100% 0 / 14px 14px;
+  background-repeat: repeat-y;
+}
+
+.film-strip li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.8rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid rgba(74, 32, 48, 0.12);
+  text-align: left;
+}
+
+.film-strip li:last-child {
+  border-bottom: 0;
+}
+
+.film-strip-year {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.film-scene-compact .scene-wrap {
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .film-strip li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
 }
 
 .scene-wrap {

@@ -3,11 +3,7 @@
    Scene numbers are assigned from document order. SCENES is a checklist of the current cut. */
 
 const SCENES = [
-  { year: "2014", title: "Roll Camera" },
-  { year: "2015", title: "The News Desk" },
-  { year: "2016", title: "Graduation" },
-  { year: "2016 onward", title: "Going Freelance" },
-  { year: "2018–2019", title: "Back to School" },
+  { year: "2014–2019", title: "The Early Years" },
   { year: "2020", title: "Sunday Dinner" },
   { year: "2021–2023", title: "Film School" },
   { year: "2022", title: "Buffalo 8" },
