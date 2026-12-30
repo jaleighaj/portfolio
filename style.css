@@ -379,6 +379,10 @@ p {
   padding: 0 0.15em;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .hero-leadin {
   margin: 0 0 0.35rem;
   color: var(--page-accent);
@@ -1316,7 +1320,8 @@ p {
   }
 
   .chapter,
-  .film-scene {
+  .film-scene,
+  .reel-scene {
     min-height: 0;
     padding: 3.4rem 0;
   }
