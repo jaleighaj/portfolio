@@ -22,24 +22,17 @@ const MARQUEE_COMPANIES = [
 ];
 
 const SCENES = [
-  { year: "2014–2019", title: "The Early Years" },
-  { year: "2020", title: "Sunday Dinner" },
-  { year: "2021–2023", title: "Film School" },
-  { year: "2022", title: "Buffalo 8" },
-  { year: "2022", title: "The Blouse" },
-  { year: "2022–2023", title: "Media Organizations" },
-  { year: "2022–2023", title: "Last Straw" },
-  { year: "2023", title: "Between You and Me" },
-  { year: "2023", title: "Make Yourself At Home" },
-  { year: "2020–Present", title: "Creative Producer" },
-  { year: "CNN Sports · Streaming on HBO Max", title: "Kobe: The Making of a Legend" },
+  { year: "Reel", title: "Producer Reel" },
   { year: "2025", title: "Somebody Loves Me" },
   { year: "2024", title: "FX Networks" },
-  { year: "The path", title: "How it all connects" },
-  { year: "Credits", title: "Produced, and still in motion" },
-  { year: "Craft", title: "The toolkit behind the pictures" },
+  { year: "CNN Sports · Streaming on HBO Max", title: "Kobe: The Making of a Legend" },
+  { year: "2023", title: "Make Yourself At Home" },
+  { year: "2020", title: "Sunday Dinner" },
+  { year: "2022", title: "Buffalo 8" },
+  { year: "2022–2023", title: "UGA producer credits" },
+  { year: "2014–2023", title: "How I got here" },
   { year: "Tools", title: "Tools of the trade" },
-  { year: "Recap", title: "What I bring to your next story" },
+  { year: "Recap", title: "What I bring" },
 ];
 
 const CHAPTERS = {
@@ -142,6 +135,7 @@ const CHAPTERS = {
   };
 
   const setThread = (thread) => {
+    if (!storyMap) return;
     storyMap.dataset.thread = thread;
     threadButtons.forEach((btn) => {
       const active = btn.dataset.thread === thread;
@@ -160,7 +154,7 @@ const CHAPTERS = {
 
   const selectChapter = (id) => {
     const chapter = CHAPTERS[id];
-    if (!chapter) return;
+    if (!chapter || !panelTitle) return;
 
     panelKicker.textContent = chapter.kicker;
     panelTitle.textContent = chapter.title;
@@ -207,8 +201,10 @@ const CHAPTERS = {
     }
   });
 
-  selectChapter("houston");
-  setThread("all");
+  if (storyMap) {
+    selectChapter("houston");
+    setThread("all");
+  }
 
   const heroMedia = document.getElementById("hero-media");
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);

@@ -607,6 +607,45 @@ p {
   letter-spacing: 0.04em;
 }
 
+.project-year {
+  margin: 0 0 0.45rem;
+  color: var(--page-accent);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.views-card {
+  display: inline-grid;
+  gap: 0.15rem;
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(248, 239, 233, 0.18);
+  border-radius: 0.5rem;
+  background: rgba(255, 248, 244, 0.04);
+}
+
+.views-card strong {
+  font-family: var(--display);
+  font-size: 2.4rem;
+  letter-spacing: 0.04em;
+  line-height: 0.9;
+}
+
+.credit-stack-featured {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.2rem;
+}
+
+.credit-note {
+  margin: 1rem 0 0;
+  color: var(--ground-soft, var(--page-soft));
+  font-style: italic;
+}
+
 .film-scene h2 {
   margin-bottom: 0.7rem;
 }
