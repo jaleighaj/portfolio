@@ -226,7 +226,7 @@ const CHAPTERS = {
     });
     if (chosen) {
       const ground = chosen.dataset.ground;
-      setTheme(ground === "blush" ? (chosen.dataset.themeSection === "craft" ? "craft" : "story") : (chosen.dataset.themeSection || "visuals"));
+      setTheme(ground === "blush" ? (chosen.dataset.themeSection === "craft" ? "craft" : "story") : "visuals");
     }
   };
 

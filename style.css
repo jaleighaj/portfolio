@@ -1485,6 +1485,11 @@ p {
   font-size: clamp(3.4rem, 10vw, 7rem);
 }
 
+.act-inner .scene-italic {
+  margin-inline: auto;
+  text-align: center;
+}
+
 [data-ground] {
   position: relative;
   overflow: hidden;
@@ -1524,6 +1529,8 @@ p {
 [data-ground="wine"] .scene-italic,
 [data-ground="dark"] .scene-body,
 [data-ground="wine"] .scene-body,
+[data-ground="dark"] .eyebrow,
+[data-ground="wine"] .eyebrow,
 [data-ground="dark"] .scene-kicker,
 [data-ground="wine"] .scene-kicker,
 [data-ground="dark"] .text-link,
@@ -1573,7 +1580,7 @@ p {
 .scene-wrap-wide,
 .film-scene-work .scene-wrap {
   max-width: none;
-  width: min(100%, 1180px);
+  width: min(calc(100% - 2.5rem), 1180px);
 }
 
 .player {
@@ -1616,11 +1623,10 @@ p {
 
 .play-btn {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  min-width: 5.4rem;
-  min-height: 5.4rem;
+  right: 1rem;
+  bottom: 1rem;
+  min-width: 4.6rem;
+  min-height: 4.6rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -1643,8 +1649,9 @@ p {
   position: relative;
   display: block;
   overflow: hidden;
-  min-height: 16rem;
+  min-height: 0;
   padding: 0;
+  font-family: var(--sans);
   border: 1px solid rgba(248, 239, 233, 0.16);
   border-radius: 0.5rem;
   background: #120b10;
@@ -1658,6 +1665,7 @@ p {
 .tile-still {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
@@ -1706,7 +1714,7 @@ p {
   grid-template-rows: auto 1fr auto;
   gap: 0.8rem;
   padding: 1.2rem;
-  background: rgba(8, 5, 8, 0.94);
+  background: #080508;
   color: #f8efe9;
 }
 
@@ -1784,6 +1792,15 @@ p {
 
   .hero-slate {
     display: none;
+  }
+
+  .scene-wrap-wide,
+  .film-scene-work .scene-wrap {
+    width: min(calc(100% - 1.5rem), 1180px);
+  }
+
+  .story-moment {
+    padding: 0.85rem;
   }
 }
 
