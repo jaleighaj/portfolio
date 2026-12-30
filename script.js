@@ -342,7 +342,7 @@ const CHAPTERS = {
           motionObserver.unobserve(entry.target);
         });
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px -6% 0px" }
     );
 
     document.querySelectorAll(".film-scene, .act-card, .scene-visual, .player, .bts-photo, .treatment-page").forEach((el) => {
