@@ -18,7 +18,7 @@ Static storytelling site for Jaleigha B. Jones. No build step: Netlify publishes
 
 ## Adding work later
 
-1. Duplicate a `.story-moment` article in a work scene and drop in a new embed.
+1. Duplicate a `.player` facade in a work scene. The play button swaps in the iframe. Keep a Watch link beside it.
 2. Duplicate a `.bts-photo` figure inside the matching story moment’s `.bts-grid` and drop in a new production still. Name the project in the caption only when it is confirmed.
 3. For a treatment or deck, add page previews in `.treatment-gallery` and link the PDF from `assets/docs/`.
 4. After each piece of work, keep a `.skills-in-action` row with only skills that work actually demonstrates.

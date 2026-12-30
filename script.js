@@ -87,12 +87,13 @@ const CHAPTERS = {
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const THEME_COLORS = {
-    opening: "#f6e6e1",
+    opening: "#140c12",
+    reel: "#140c12",
     story: "#d9b0b4",
-    visuals: "#2a1d27",
-    rooms: "#ddd0dc",
+    visuals: "#1c1018",
+    rooms: "#3a1826",
     craft: "#f3eee8",
-    connect: "#3d2a36",
+    connect: "#1a1016",
   };
 
   const setTheme = (theme) => {
@@ -173,7 +174,17 @@ const CHAPTERS = {
 
   filmScenes.forEach((scene, index) => {
     const kicker = scene.querySelector(".scene-kicker");
-    if (kicker) kicker.textContent = `Scene ${String(index + 1).padStart(2, "0")}`;
+    if (kicker && /^Scene\b/i.test(kicker.textContent.trim())) {
+      kicker.textContent = `Scene ${String(index + 1).padStart(2, "0")}`;
+    }
+    const year = scene.querySelector(".scene-year");
+    if (year && !scene.querySelector(".scene-year-bg")) {
+      const bg = document.createElement("span");
+      bg.className = "scene-year-bg";
+      bg.setAttribute("aria-hidden", "true");
+      bg.textContent = year.textContent.trim();
+      scene.prepend(bg);
+    }
   });
 
   selectChapter("houston");
@@ -213,7 +224,10 @@ const CHAPTERS = {
       const rect = section.getBoundingClientRect();
       if (rect.top <= marker && rect.bottom > marker) chosen = section;
     });
-    if (chosen) setTheme(chosen.dataset.themeSection);
+    if (chosen) {
+      const ground = chosen.dataset.ground;
+      setTheme(ground === "blush" ? (chosen.dataset.themeSection === "craft" ? "craft" : "story") : (chosen.dataset.themeSection || "visuals"));
+    }
   };
 
   const themeObserver = new IntersectionObserver(
@@ -226,6 +240,62 @@ const CHAPTERS = {
   window.addEventListener("scroll", syncThemeFromViewport, { passive: true });
   window.addEventListener("resize", syncThemeFromViewport);
   syncThemeFromViewport();
+
+  const mountPlayer = (host, embed, title) => {
+    if (!host || host.querySelector("iframe")) return;
+    const frame = document.createElement("iframe");
+    frame.src = embed;
+    frame.title = title || "Video player";
+    frame.loading = "lazy";
+    frame.allow = "autoplay; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    host.querySelector(".player-facade")?.remove();
+    host.appendChild(frame);
+  };
+
+  document.querySelectorAll(".player").forEach((player) => {
+    player.querySelector(".player-facade")?.addEventListener("click", () => {
+      mountPlayer(player, player.dataset.embed, player.dataset.title);
+    });
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxStage = document.getElementById("lightbox-stage");
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxWatch = document.getElementById("lightbox-watch");
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    if (lightboxStage) lightboxStage.innerHTML = "";
+    document.body.style.overflow = "";
+  };
+
+  document.querySelectorAll(".screen-tile[data-embed]").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      if (!lightbox || !lightboxStage) return;
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (lightboxTitle) lightboxTitle.textContent = tile.dataset.title || "Screening";
+      if (lightboxWatch) lightboxWatch.href = tile.dataset.watch || "#";
+      lightboxStage.innerHTML = "";
+      const frame = document.createElement("iframe");
+      frame.src = tile.dataset.embed;
+      frame.title = tile.dataset.title || "Video player";
+      frame.allow = "autoplay; fullscreen; picture-in-picture";
+      frame.allowFullscreen = true;
+      lightboxStage.appendChild(frame);
+    });
+  });
+
+  document.querySelector(".lightbox-close")?.addEventListener("click", closeLightbox);
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLightbox();
+  });
 
   if (!reduceMotion) {
     const revealTargets = document.querySelectorAll(".film-scene .scene-wrap, .film-scene .chapter-body, .story-moment, .bts-photo, .treatment-page, .credit-beat, .places-strip, .chapter-card, .toolkit > div, .path-layout, .org-list, .skills-in-action, .bring-pillar, .scene-visual");
