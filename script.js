@@ -23,6 +23,7 @@ const SCENES = [
   { year: "The path", title: "How it all connects" },
   { year: "Credits", title: "Produced, and still in motion" },
   { year: "Craft", title: "The toolkit behind the pictures" },
+  { year: "Tools", title: "Tools of the trade" },
   { year: "Recap", title: "What I bring to your next story" },
 ];
 

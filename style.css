@@ -1089,6 +1089,73 @@ p {
   color: var(--page-soft);
 }
 
+.tool-groups {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 1.8rem;
+}
+
+.tool-group h3 {
+  margin: 0 0 0.8rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tool-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-item,
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.6rem;
+  color: #6b4552;
+  font-size: 0.92rem;
+}
+
+.tool-logo {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: 0 0 auto;
+  background: #6b4552;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+  transition: background 0.25s var(--ease);
+}
+
+.tool-item:hover .tool-logo,
+.tool-item:focus-within .tool-logo {
+  background: var(--brand);
+}
+
+.tool-item:hover,
+.tool-item:focus-within {
+  color: #2f2429;
+}
+
+.tool-chip {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(107, 69, 82, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 248, 244, 0.45);
+}
+
+.tool-note {
+  margin: 0.9rem 0 0;
+  color: var(--page-soft);
+  font-family: var(--accent);
+  font-style: italic;
+}
+
 .skills-in-action {
   margin-top: 1.15rem;
 }
