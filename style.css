@@ -689,6 +689,28 @@ p {
   order: 2;
 }
 
+.story-moment-with-stills {
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-areas:
+    "media copy"
+    "stills stills";
+  align-items: start;
+}
+
+.story-moment-with-stills .embed {
+  grid-area: media;
+}
+
+.story-moment-with-stills .moment-copy {
+  grid-area: copy;
+  order: 0;
+}
+
+.story-moment-with-stills .bts-grid {
+  grid-area: stills;
+  margin: 0.2rem 0 0;
+}
+
 .embed {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -738,8 +760,7 @@ p {
   padding: 0.7rem 0.9rem 0.85rem;
   color: var(--page-soft);
   font-size: 0.88rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   background: var(--card-bg);
 }
 
@@ -884,6 +905,14 @@ p {
 
   .story-moment-flip .moment-copy {
     order: 0;
+  }
+
+  .story-moment-with-stills {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "copy"
+      "media"
+      "stills";
   }
 
   .chapter-cards {

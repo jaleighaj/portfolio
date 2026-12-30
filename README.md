@@ -12,7 +12,7 @@ Static storytelling site for Jaleigha B. Jones. No build step: Netlify publishes
 ## Adding work later
 
 1. Duplicate a `.story-moment` article in `#visuals` and drop in a new embed.
-2. Duplicate a `.bts-photo` figure in `.bts-grid` and drop in a new production still. Keep captions generic unless the project is confirmed.
+2. Duplicate a `.bts-photo` figure inside the matching story moment’s `.bts-grid` and drop in a new production still. Name the project in the caption only when it is confirmed.
 3. Add a chapter object to `CHAPTERS` in `script.js`, then add a matching node and card in `#story`.
 4. Keep facts limited to confirmed credits, dates, and links.
 
