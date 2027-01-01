@@ -1678,23 +1678,26 @@ p {
 
 .bring-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin-top: 1.5rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.35rem;
 }
 
 .bring-pillar {
-  padding: 1.2rem 1.3rem 1.3rem;
+  display: flex;
+  align-items: center;
+  min-height: 4.35rem;
+  padding: 0.72rem 0.78rem;
   background: var(--card-bg);
   color: var(--card-ink);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 0.9rem;
   box-shadow: var(--shadow);
 }
 
 .bring-pillar h3 {
   margin-bottom: 0;
-  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.12rem);
   line-height: 1.08;
   overflow-wrap: break-word;
 }
@@ -2712,8 +2715,20 @@ html.motion .treatment-page img {
   }
 }
 
+@media (max-width: 900px) {
+  .bring-pillar {
+    min-height: 3.7rem;
+    padding: 0.62rem 0.7rem;
+  }
+
+  .bring-pillar h3 {
+    font-size: 0.98rem;
+  }
+}
+
 @media (max-width: 520px) {
   .bring-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
   }
 }
